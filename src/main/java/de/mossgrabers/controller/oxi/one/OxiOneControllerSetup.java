@@ -245,12 +245,13 @@ public class OxiOneControllerSetup extends AbstractControllerSetup<OxiOneControl
             }
         }, 1, this.isMk2 ? OxiOneControlSurface.MK2_BUTTON_STOP : OxiOneControlSurface.MK1_BUTTON_STOP, () -> !t.isPlaying () ? 1 : 0);
 
-        this.addButton (ButtonID.RECORD, "REC", new ConfiguredRecordCommand<> (this.model, surface), 1, this.isMk2 ? OxiOneControlSurface.MK2_BUTTON_REC : OxiOneControlSurface.MK1_BUTTON_REC, () -> {
+        final ConfiguredRecordCommand<OxiOneControlSurface, OxiOneConfiguration> recordCommand = new ConfiguredRecordCommand<> (this.model, surface);
+        this.addButton (ButtonID.RECORD, "REC", recordCommand, 1, this.isMk2 ? OxiOneControlSurface.MK2_BUTTON_REC : OxiOneControlSurface.MK1_BUTTON_REC, () -> {
 
             int state = 0;
-            if (t.isLauncherOverdub ())
+            if (recordCommand.isLit (true))
                 state += 2;
-            if (t.isRecording ())
+            if (recordCommand.isLit (false))
                 state += 1;
             return state;
 

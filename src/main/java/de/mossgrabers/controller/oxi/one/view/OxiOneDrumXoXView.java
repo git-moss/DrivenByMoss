@@ -22,6 +22,7 @@ import de.mossgrabers.framework.daw.data.IDrumPad;
 import de.mossgrabers.framework.daw.data.bank.IDrumPadBank;
 import de.mossgrabers.framework.featuregroup.AbstractFeatureGroup;
 import de.mossgrabers.framework.mode.Modes;
+import de.mossgrabers.framework.scale.Scales;
 import de.mossgrabers.framework.view.Views;
 import de.mossgrabers.framework.view.sequencer.AbstractDrumXoXView;
 
@@ -42,7 +43,7 @@ public class OxiOneDrumXoXView extends AbstractDrumXoXView<OxiOneControlSurface,
         -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
         -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
         -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
-        36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51,
+         0,  1,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11, 12, 13, 14, 15,
         -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
     };
     // @formatter:on
@@ -267,6 +268,14 @@ public class OxiOneDrumXoXView extends AbstractDrumXoXView<OxiOneControlSurface,
     @Override
     protected int [] getDrumMatrix ()
     {
-        return DRUM_MATRIX_LARGE;
+        final int [] noteMap = Scales.getEmptyMatrix ();
+        final int drumOffset = this.scales.getDrumOffset ();
+        for (int note = 0; note < DRUM_MATRIX_LARGE.length; note++)
+        {
+            final int ns = DRUM_MATRIX_LARGE[note];
+            final int n = ns == -1 ? -1 : ns + drumOffset;
+            noteMap[note] = n < 0 || n > 127 ? -1 : n;
+        }
+        return noteMap;
     }
 }

@@ -98,7 +98,6 @@ public class Push1Display extends AbstractTextDisplay
     public ITextDisplay setBlock (final int row, final int block, final String value)
     {
         final int cell = 2 * block;
-        // Convert before splitting and padding so expanded ASCII replacements stay within the block.
         final String asciiValue = StringUtils.fixASCII (value);
         if (asciiValue.length () > 9)
         {
@@ -126,9 +125,24 @@ public class Push1Display extends AbstractTextDisplay
     @Override
     public ITextDisplay setCell (final int row, final int cell, final String value)
     {
-        // Convert before padding so replacements such as "±" -> "+-" do not increase the cell width.
         this.cells[row * 8 + cell] = StringUtils.pad (StringUtils.fixASCII (value), 8, ' ') + (cell % 2 == 0 ? " " : "");
         return this;
+    }
+
+
+    /** {@inheritDoc} */
+    @Override
+    public ITextDisplay setRow (final int row, final String str)
+    {
+        return super.setRow (row, StringUtils.fixASCII (str));
+    }
+
+
+    /** {@inheritDoc} */
+    @Override
+    protected void notifyOnDisplay (final String message)
+    {
+        super.notifyOnDisplay (StringUtils.fixASCII (message));
     }
 
 
