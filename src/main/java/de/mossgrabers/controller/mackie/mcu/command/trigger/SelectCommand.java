@@ -4,6 +4,9 @@
 
 package de.mossgrabers.controller.mackie.mcu.command.trigger;
 
+import java.util.EnumMap;
+import java.util.Map;
+
 import de.mossgrabers.controller.mackie.mcu.MCUConfiguration;
 import de.mossgrabers.controller.mackie.mcu.controller.MCUControlSurface;
 import de.mossgrabers.framework.command.core.AbstractTriggerCommand;
@@ -20,9 +23,6 @@ import de.mossgrabers.framework.daw.data.bank.ITrackBank;
 import de.mossgrabers.framework.featuregroup.ModeManager;
 import de.mossgrabers.framework.mode.Modes;
 import de.mossgrabers.framework.utils.ButtonEvent;
-
-import java.util.EnumMap;
-import java.util.Map;
 
 
 /**
@@ -209,7 +209,7 @@ public class SelectCommand extends AbstractTriggerCommand<MCUControlSurface, MCU
         if (this.surface.getConfiguration ().hasOnly1Fader ())
         {
             if (event != ButtonEvent.DOWN)
-                return true;
+                return false;
 
             final ModeManager modeManager = this.surface.getModeManager ();
 
