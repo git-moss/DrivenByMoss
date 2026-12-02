@@ -72,8 +72,8 @@
 				<version>3.16.0</version>
 				<configuration>
 					<fork>true</fork>
-					<source>17</source>
-					<target>17</target>
+					<source>21</source>
+					<target>21</target>
 					<encoding>UTF-8</encoding>
 				</configuration>
 			</plugin>
