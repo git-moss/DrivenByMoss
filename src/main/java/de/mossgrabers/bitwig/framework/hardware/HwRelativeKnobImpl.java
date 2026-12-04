@@ -43,6 +43,7 @@ public class HwRelativeKnobImpl extends AbstractHwContinuousControl implements I
     private RelativeHardwareControlBinding       binding;
     private IParameter                           parameter;
     private boolean                              shouldAdaptSensitivity = true;
+    private boolean                              shouldBindToParameterDirectly = true;
     private int                                  control;
     private final List<IValueObserver<Void>>     observers              = new ArrayList<> ();
 
@@ -120,11 +121,11 @@ public class HwRelativeKnobImpl extends AbstractHwContinuousControl implements I
             this.binding.removeBinding ();
 
         // Remove the previously bound Bitwig parameter
-        if (this.parameter instanceof final ParameterImpl param)
+        if (this.parameter instanceof final ParameterImpl param && this.shouldBindToParameterDirectly)
             HwUtils.enableObservers (false, this.hardwareKnob, param);
 
         final HardwareBindable target;
-        if (parameter == null)
+        if (parameter == null || !this.shouldBindToParameterDirectly)
         {
             // No Bitwig parameter, use the default action
             target = this.defaultAction;
@@ -263,6 +264,22 @@ public class HwRelativeKnobImpl extends AbstractHwContinuousControl implements I
     public void setShouldAdaptSensitivity (final boolean shouldAdaptSensitivity)
     {
         this.shouldAdaptSensitivity = shouldAdaptSensitivity;
+    }
+
+
+    /** {@inheritDoc} */
+    @Override
+    public boolean shouldBindToParameterDirectly ()
+    {
+        return this.shouldBindToParameterDirectly;
+    }
+
+
+    /** {@inheritDoc} */
+    @Override
+    public void setShouldBindToParameterDirectly (final boolean shouldBindToParameterDirectly)
+    {
+        this.shouldBindToParameterDirectly = shouldBindToParameterDirectly;
     }
 
 

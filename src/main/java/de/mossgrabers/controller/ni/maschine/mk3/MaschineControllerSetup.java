@@ -65,7 +65,6 @@ import de.mossgrabers.controller.ni.maschine.mk3.view.SelectView;
 import de.mossgrabers.controller.ni.maschine.mk3.view.ShiftView;
 import de.mossgrabers.controller.ni.maschine.mk3.view.SoloView;
 import de.mossgrabers.framework.command.aftertouch.AftertouchViewCommand;
-import de.mossgrabers.framework.command.continuous.KnobRowModeCommand;
 import de.mossgrabers.framework.command.core.NopCommand;
 import de.mossgrabers.framework.command.core.TriggerCommand;
 import de.mossgrabers.framework.command.trigger.BrowserCommand;
@@ -690,7 +689,9 @@ public class MaschineControllerSetup extends AbstractControllerSetup<MaschineCon
             for (int i = 0; i < 8; i++)
             {
                 final int index = i;
-                final IHwRelativeKnob modeKnob = this.addRelativeKnob (ContinuousID.get (ContinuousID.KNOB1, i), "Knob " + (i + 1), new KnobRowModeCommand<> (i, this.model, surface), MaschineControlSurface.MODE_KNOB_1 + i);
+                final IHwRelativeKnob modeKnob = this.addRelativeKnob (ContinuousID.get (ContinuousID.KNOB1, i), "Knob " + (i + 1), new MainKnobRowModeCommand (i, this.model, surface), MaschineControlSurface.MODE_KNOB_1 + i);
+                if (surface.getMaschine () == Maschine.PLUS)
+                    modeKnob.setShouldBindToParameterDirectly (false);
                 modeKnob.bindTouch ((event, velocity) -> {
                     final IMode mode = modeManager.getActive ();
                     if (mode != null && event != ButtonEvent.LONG)

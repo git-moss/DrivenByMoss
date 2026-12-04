@@ -2,6 +2,7 @@ package de.mossgrabers.controller.ni.maschine.mk3.command.continuous;
 
 import java.util.Optional;
 
+import de.mossgrabers.controller.ni.maschine.Maschine;
 import de.mossgrabers.controller.ni.maschine.mk3.MaschineConfiguration;
 import de.mossgrabers.controller.ni.maschine.mk3.controller.MaschineControlSurface;
 import de.mossgrabers.framework.command.continuous.KnobRowModeCommand;
@@ -21,7 +22,21 @@ import de.mossgrabers.framework.parameter.IFocusedParameter;
  */
 public class MainKnobRowModeCommand extends KnobRowModeCommand<MaschineControlSurface, MaschineConfiguration>
 {
-    private boolean controlLastParamActive = false;
+    private static final long   SLOW_TURN_NANOS        = 250_000_000L;
+    private static final long   MEDIUM_TURN_NANOS      = 120_000_000L;
+    private static final long   FAST_TURN_NANOS        = 60_000_000L;
+    private static final int [][] ACCELERATION_MULTIPLIERS =
+    {
+        { 1, 1, 1, 1 },
+        { 1, 1, 2, 3 },
+        { 1, 2, 4, 6 },
+        { 1, 3, 5, 8 },
+        { 1, 3, 6, 10 }
+    };
+
+    private boolean       controlLastParamActive = false;
+    private final boolean accelerationEnabled;
+    private long          lastKnobMoveTime;
 
 
     /**
@@ -32,7 +47,21 @@ public class MainKnobRowModeCommand extends KnobRowModeCommand<MaschineControlSu
      */
     public MainKnobRowModeCommand (final IModel model, final MaschineControlSurface surface)
     {
-        super (-1, model, surface);
+        this (-1, model, surface);
+    }
+
+
+    /**
+     * Constructor.
+     *
+     * @param index The index of the knob, or -1 for the main encoder
+     * @param model The model
+     * @param surface The surface
+     */
+    public MainKnobRowModeCommand (final int index, final IModel model, final MaschineControlSurface surface)
+    {
+        super (index, model, surface);
+        this.accelerationEnabled = surface.getMaschine () == Maschine.PLUS;
     }
 
 
@@ -79,7 +108,7 @@ public class MainKnobRowModeCommand extends KnobRowModeCommand<MaschineControlSu
             final Optional<IFocusedParameter> parameterOpt = this.model.getFocusedParameter ();
             if (parameterOpt.isPresent () && parameterOpt.get ().doesExist ())
             {
-                final double increment = valueChanger.calcKnobChange (value);
+                final double increment = valueChanger.calcKnobChange (this.accelerate (value));
                 parameterOpt.get ().inc (increment);
             }
             return;
@@ -129,7 +158,42 @@ public class MainKnobRowModeCommand extends KnobRowModeCommand<MaschineControlSu
             return;
         }
 
-        super.execute (value);
+        super.execute (this.accelerate (value));
+    }
+
+
+    private int accelerate (final int value)
+    {
+        if (!this.accelerationEnabled)
+            return value;
+
+        final int acceleration = this.surface.getConfiguration ().getEncoderAcceleration ();
+        if (acceleration == 0)
+        {
+            this.lastKnobMoveTime = 0;
+            return value;
+        }
+
+        final long now = System.nanoTime ();
+        final long elapsed = this.lastKnobMoveTime == 0 ? Long.MAX_VALUE : now - this.lastKnobMoveTime;
+        this.lastKnobMoveTime = now;
+
+        final int speedTier;
+        if (elapsed < FAST_TURN_NANOS)
+            speedTier = 3;
+        else if (elapsed < MEDIUM_TURN_NANOS)
+            speedTier = 2;
+        else if (elapsed < SLOW_TURN_NANOS)
+            speedTier = 1;
+        else
+            speedTier = 0;
+        final int multiplier = ACCELERATION_MULTIPLIERS[acceleration][speedTier];
+        if (multiplier == 1)
+            return value;
+
+        final IValueChanger valueChanger = this.model.getValueChanger ();
+        final int speed = Math.clamp (valueChanger.decode (value) * multiplier, -64, 63);
+        return valueChanger.encode (speed);
     }
 
 

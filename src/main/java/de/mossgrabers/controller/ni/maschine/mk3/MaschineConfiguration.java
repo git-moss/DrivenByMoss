@@ -33,11 +33,23 @@ public class MaschineConfiguration extends AbstractConfiguration
 
     /** Setting for the ribbon mode. */
     public static final Integer   RIBBON_MODE          = Integer.valueOf (NEXT_SETTING_ID);
+    /** Setting for encoder acceleration. */
+    public static final Integer   ENCODER_ACCELERATION = Integer.valueOf (NEXT_SETTING_ID + 1);
+
+    private static final String [] ENCODER_ACCELERATION_VALUES =
+    {
+        "Off",
+        "Low",
+        "Medium",
+        "High",
+        "Extreme"
+    };
 
     private final Maschine        maschine;
 
     /** What does the ribbon send? **/
     private RibbonMode            ribbonMode           = RibbonMode.PITCH_DOWN;
+    private int                   encoderAcceleration = 2;
 
     private IEnumSetting          ribbonModeSetting;
 
@@ -113,6 +125,15 @@ public class MaschineConfiguration extends AbstractConfiguration
         this.activateExcludeDeactivatedItemsSetting (globalSettings);
         this.activateNewClipLengthSetting (globalSettings);
         this.activateKnobSpeedSetting (globalSettings);
+        if (this.maschine == Maschine.PLUS)
+        {
+            final IEnumSetting encoderAccelerationSetting = globalSettings.getEnumSetting ("Encoder Acceleration", CATEGORY_WORKFLOW, ENCODER_ACCELERATION_VALUES, ENCODER_ACCELERATION_VALUES[this.encoderAcceleration]);
+            encoderAccelerationSetting.addValueObserver (value -> {
+                this.encoderAcceleration = lookupIndex (ENCODER_ACCELERATION_VALUES, value);
+                this.notifyObservers (ENCODER_ACCELERATION);
+            });
+            this.isSettingActive.add (ENCODER_ACCELERATION);
+        }
 
         final int footswitches = this.maschine.getFootswitches ();
         if (footswitches >= 2)
@@ -153,5 +174,16 @@ public class MaschineConfiguration extends AbstractConfiguration
     public RibbonMode getRibbonMode ()
     {
         return this.ribbonMode;
+    }
+
+
+    /**
+     * Get the encoder acceleration setting.
+     *
+     * @return The acceleration level from 0 (off) to 4 (extreme)
+     */
+    public int getEncoderAcceleration ()
+    {
+        return this.encoderAcceleration;
     }
 }
