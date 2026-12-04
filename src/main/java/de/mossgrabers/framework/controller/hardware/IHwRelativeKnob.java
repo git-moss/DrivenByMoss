@@ -45,4 +45,21 @@ public interface IHwRelativeKnob extends IHwContinuousControl
      * @param shouldAdaptSensitivity True if the knob should be adjusted to the sensitivity settings
      */
     void setShouldAdaptSensitivity (boolean shouldAdaptSensitivity);
+
+
+    /**
+     * Should a bound parameter be controlled directly by the host instead of through the command?
+     *
+     * @return True if the parameter should be bound directly
+     */
+    boolean shouldBindToParameterDirectly ();
+
+
+    /**
+     * Set whether a bound parameter should be controlled directly by the host instead of through
+     * the command.
+     *
+     * @param shouldBindToParameterDirectly True to bind the parameter directly
+     */
+    void setShouldBindToParameterDirectly (boolean shouldBindToParameterDirectly);
 }
