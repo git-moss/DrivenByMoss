@@ -71,6 +71,7 @@ import de.mossgrabers.framework.featuregroup.IMode;
 import de.mossgrabers.framework.featuregroup.IView;
 import de.mossgrabers.framework.featuregroup.ModeManager;
 import de.mossgrabers.framework.featuregroup.ViewManager;
+import de.mossgrabers.framework.mode.INoteEditorMode;
 import de.mossgrabers.framework.mode.Modes;
 import de.mossgrabers.framework.observer.IParametersAdjustObserver;
 import de.mossgrabers.framework.utils.ButtonEvent;
@@ -481,7 +482,7 @@ public class FireControllerSetup extends AbstractControllerSetup<FireControlSurf
 
         final FireControlSurface surface = this.getSurface ();
 
-        surface.getViewManager ().addChangeListener ((previousViewId, activeViewId) -> this.onViewChange ());
+        surface.getViewManager ().addChangeListener (this::onViewChange);
 
         this.configuration.registerDeactivatedItemsHandler (this.model);
 
@@ -523,9 +524,25 @@ public class FireControllerSetup extends AbstractControllerSetup<FireControlSurf
 
     /**
      * Called when a new view is selected.
+     *
+     * @param previousViewId The ID of the previous view
+     * @param activeViewId The ID of the new active view
      */
-    private void onViewChange ()
+    private void onViewChange (final Views previousViewId, final Views activeViewId)
     {
-        this.getSurface ().getDisplay ().cancelNotification ();
+        final FireControlSurface surface = this.getSurface ();
+        surface.getDisplay ().cancelNotification ();
+
+        // Toggling the temporary Shift view must not close the note edit mode
+        if (activeViewId == Views.SHIFT || previousViewId == Views.SHIFT)
+            return;
+
+        // The edited notes belong to the previous view, therefore close the note edit mode
+        final ModeManager modeManager = surface.getModeManager ();
+        if (modeManager.get (Modes.NOTE) instanceof final INoteEditorMode noteMode && modeManager.isActive (Modes.NOTE))
+        {
+            noteMode.getNoteEditor ().clearNotes ();
+            modeManager.restore ();
+        }
     }
 }

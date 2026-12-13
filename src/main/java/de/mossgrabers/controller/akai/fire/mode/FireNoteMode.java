@@ -57,7 +57,7 @@ public class FireNoteMode extends AbstractNoteParameterMode<FireControlSurface, 
 
         final IValueChanger valueChanger = model.getValueChanger ();
 
-        this.transposeParameter = new NoteParameter (NoteAttribute.TRANSPOSE, null, model, this.noteEditor, valueChanger);
+        this.transposeParameter = new NoteParameter (NoteAttribute.TRANSPOSE, surface.getDisplay (), model, this.noteEditor, valueChanger);
 
         this.provider = new FixedParameterProvider (
                 // Gain
@@ -81,7 +81,7 @@ public class FireNoteMode extends AbstractNoteParameterMode<FireControlSurface, 
                 // Velocity Spread
                 new NoteParameter (NoteAttribute.VELOCITY_SPREAD, null, model, this.noteEditor, valueChanger),
                 // Repeat Count
-                new NoteParameter (NoteAttribute.REPEAT, null, model, this.noteEditor, valueChanger));
+                new NoteParameter (NoteAttribute.REPEAT, surface.getDisplay (), model, this.noteEditor, valueChanger));
 
         this.setParameterProvider (this.provider);
         this.setParameterProvider (ButtonID.ALT, this.altProvider);

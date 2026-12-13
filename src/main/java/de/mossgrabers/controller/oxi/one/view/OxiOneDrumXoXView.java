@@ -21,8 +21,11 @@ import de.mossgrabers.framework.daw.data.IDrumDevice;
 import de.mossgrabers.framework.daw.data.IDrumPad;
 import de.mossgrabers.framework.daw.data.bank.IDrumPadBank;
 import de.mossgrabers.framework.featuregroup.AbstractFeatureGroup;
+import de.mossgrabers.framework.featuregroup.IView;
+import de.mossgrabers.framework.featuregroup.ViewManager;
 import de.mossgrabers.framework.mode.Modes;
 import de.mossgrabers.framework.scale.Scales;
+import de.mossgrabers.framework.view.AbstractSessionView;
 import de.mossgrabers.framework.view.Views;
 import de.mossgrabers.framework.view.sequencer.AbstractDrumXoXView;
 
@@ -261,6 +264,17 @@ public class OxiOneDrumXoXView extends AbstractDrumXoXView<OxiOneControlSurface,
         }
 
         super.onGridNote (note, velocity);
+    }
+
+
+    /** {@inheritDoc} */
+    @Override
+    protected AbstractSessionView<?, ?> getSessionView ()
+    {
+        // There is no session view on the Mk1, the mixer view is also a session view
+        final ViewManager viewManager = this.surface.getViewManager ();
+        final IView view = viewManager.get (Views.SESSION);
+        return AbstractSessionView.class.cast (view == null ? viewManager.get (Views.MIX) : view);
     }
 
 
