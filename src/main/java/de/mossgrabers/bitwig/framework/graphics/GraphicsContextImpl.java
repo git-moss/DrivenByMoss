@@ -4,6 +4,7 @@
 
 package de.mossgrabers.bitwig.framework.graphics;
 
+import com.bitwig.extension.api.graphics.FontFace;
 import com.bitwig.extension.api.graphics.GradientPattern;
 import com.bitwig.extension.api.graphics.GraphicsOutput;
 import com.bitwig.extension.api.graphics.GraphicsOutput.AntialiasMode;
@@ -30,11 +31,14 @@ public class GraphicsContextImpl implements IGraphicsContext
      * Constructor.
      *
      * @param antialiasMode The anti-alias mode to apply
+     * @param fontFace The font to use for drawing texts, null to use the default font
      * @param gc The Bitwig graphics context
      */
-    public GraphicsContextImpl (final AntialiasMode antialiasMode, final GraphicsOutput gc)
+    public GraphicsContextImpl (final AntialiasMode antialiasMode, final FontFace fontFace, final GraphicsOutput gc)
     {
         gc.setAntialias (antialiasMode);
+        if (fontFace != null)
+            gc.setFontFace (fontFace);
         this.gc = gc;
     }
 

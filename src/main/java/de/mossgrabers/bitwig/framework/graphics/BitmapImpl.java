@@ -7,6 +7,7 @@ package de.mossgrabers.bitwig.framework.graphics;
 import java.nio.ByteBuffer;
 
 import com.bitwig.extension.api.graphics.Bitmap;
+import com.bitwig.extension.api.graphics.FontFace;
 import com.bitwig.extension.api.graphics.GraphicsOutput.AntialiasMode;
 
 import de.mossgrabers.framework.graphics.IBitmap;
@@ -18,10 +19,11 @@ import de.mossgrabers.framework.graphics.IRenderer;
  * Implementation of a bitmap.
  *
  * @param bitmap The Bitwig bitmap
+ * @param fontFace The font to use for drawing texts, null to use the default font
  *
  * @author Jürgen Moßgraber
  */
-public record BitmapImpl (Bitmap bitmap) implements IBitmap
+public record BitmapImpl (Bitmap bitmap, FontFace fontFace) implements IBitmap
 {
     /** {@inheritDoc} */
     @Override
@@ -43,7 +45,7 @@ public record BitmapImpl (Bitmap bitmap) implements IBitmap
     @Override
     public void render (final boolean enableAntialias, final IRenderer renderer)
     {
-        this.bitmap.render (gc -> renderer.render (new GraphicsContextImpl (enableAntialias ? AntialiasMode.BEST : AntialiasMode.OFF, gc)));
+        this.bitmap.render (gc -> renderer.render (new GraphicsContextImpl (enableAntialias ? AntialiasMode.BEST : AntialiasMode.OFF, this.fontFace, gc)));
     }
 
 

@@ -4,6 +4,7 @@
 
 package de.mossgrabers.bitwig.framework.daw.data;
 
+import com.bitwig.extension.controller.api.CursorDeviceSlot;
 import com.bitwig.extension.controller.api.Device;
 import com.bitwig.extension.controller.api.DeviceBank;
 import com.bitwig.extension.controller.api.PinnableCursorDevice;
@@ -28,6 +29,8 @@ public class CursorDeviceImpl extends SpecificDeviceImpl implements ICursorDevic
     private final PinnableCursorDevice cursorDevice;
     private final IDeviceBank          deviceBank;
     private final DeviceBank           largeDeviceBank;
+    private final CursorDeviceSlot     cursorSlot;
+    private final DeviceBank           cursorSlotDeviceBank;
 
 
     /**
@@ -44,6 +47,14 @@ public class CursorDeviceImpl extends SpecificDeviceImpl implements ICursorDevic
 
         this.cursorDevice = cursorDevice;
         this.largeDeviceBank = cursorDevice.channel ().createDeviceBank (NUM_DEVICES_LARGE_BANK);
+
+        // The API declares the cursor slot only as a DeviceSlot but the object is a
+        // CursorDeviceSlot, which is required to select a slot chain without entering it. The
+        // device bank of the slot chain shows if it is empty
+        this.cursorSlot = (CursorDeviceSlot) cursorDevice.getCursorSlot ();
+        this.cursorSlot.name ().markInterested ();
+        this.cursorSlotDeviceBank = this.cursorSlot.createDeviceBank (1);
+        this.cursorSlotDeviceBank.itemCount ().markInterested ();
 
         final int numDevicesInBank = modelSetup.getNumDevicesInBank ();
         final int checkedNumDevices = numDevicesInBank >= 0 ? numDevicesInBank : 8;
@@ -67,6 +78,8 @@ public class CursorDeviceImpl extends SpecificDeviceImpl implements ICursorDevic
         Util.setIsSubscribed (this.cursorDevice.hasPrevious (), enable);
         Util.setIsSubscribed (this.cursorDevice.hasNext (), enable);
         Util.setIsSubscribed (this.cursorDevice.isPinned (), enable);
+        Util.setIsSubscribed (this.cursorSlot.name (), enable);
+        Util.setIsSubscribed (this.cursorSlotDeviceBank.itemCount (), enable);
 
         this.deviceBank.enableObservers (enable);
     }
@@ -205,6 +218,41 @@ public class CursorDeviceImpl extends SpecificDeviceImpl implements ICursorDevic
     public void selectSlotChain (final String slotChainName)
     {
         this.cursorDevice.selectFirstInSlot (slotChainName);
+    }
+
+
+    /** {@inheritDoc} */
+    @Override
+    public String getSelectedSlotChain ()
+    {
+        return this.cursorSlot.name ().get ();
+    }
+
+
+    /** {@inheritDoc} */
+    @Override
+    public void setSelectedSlotChain (final String slotChainName)
+    {
+        this.cursorSlot.selectSlot (slotChainName);
+    }
+
+
+    /** {@inheritDoc} */
+    @Override
+    public boolean isSelectedSlotChainEmpty ()
+    {
+        return this.cursorSlotDeviceBank.itemCount ().get () == 0;
+    }
+
+
+    /**
+     * Get the Bitwig cursor slot, the selected slot chain of the cursor device.
+     *
+     * @return The cursor slot
+     */
+    public CursorDeviceSlot getCursorSlot ()
+    {
+        return this.cursorSlot;
     }
 
 

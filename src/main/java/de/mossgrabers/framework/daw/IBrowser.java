@@ -7,6 +7,7 @@ package de.mossgrabers.framework.daw;
 import de.mossgrabers.framework.daw.data.IBrowserColumn;
 import de.mossgrabers.framework.daw.data.IBrowserColumnItem;
 import de.mossgrabers.framework.daw.data.IChannel;
+import de.mossgrabers.framework.daw.data.ICursorDevice;
 import de.mossgrabers.framework.daw.data.IItem;
 import de.mossgrabers.framework.observer.IObserverManagement;
 import de.mossgrabers.framework.observer.IValueObserver;
@@ -123,6 +124,14 @@ public interface IBrowser extends IObserverManagement
      * @param channel The channel to which to add a new device
      */
     void addDevice (IChannel channel);
+
+
+    /**
+     * Browse to add a new device to the selected slot chain of the given cursor device.
+     *
+     * @param cursorDevice The cursor device which contains the slot chain
+     */
+    void addDeviceToSelectedSlotChain (ICursorDevice cursorDevice);
 
 
     /**

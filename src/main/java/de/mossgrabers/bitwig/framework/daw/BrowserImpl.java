@@ -24,6 +24,7 @@ import de.mossgrabers.framework.daw.IHost;
 import de.mossgrabers.framework.daw.data.IBrowserColumn;
 import de.mossgrabers.framework.daw.data.IBrowserColumnItem;
 import de.mossgrabers.framework.daw.data.IChannel;
+import de.mossgrabers.framework.daw.data.ICursorDevice;
 import de.mossgrabers.framework.daw.data.IItem;
 
 
@@ -217,6 +218,16 @@ public class BrowserImpl extends AbstractBrowser
         this.infoText = "Add device to: " + channel.getName ();
 
         this.browse (((ChannelImpl) channel).getDeviceChain ().startOfDeviceChainInsertionPoint ());
+    }
+
+
+    /** {@inheritDoc} */
+    @Override
+    public void addDeviceToSelectedSlotChain (final ICursorDevice cursorDevice)
+    {
+        this.infoText = "Add device to: " + cursorDevice.getSelectedSlotChain ();
+
+        this.browse (((CursorDeviceImpl) cursorDevice).getCursorSlot ().endOfDeviceChainInsertionPoint ());
     }
 
 

@@ -19,6 +19,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import com.bitwig.extension.api.graphics.BitmapFormat;
+import com.bitwig.extension.api.graphics.FontFace;
 import com.bitwig.extension.api.opensoundcontrol.OscAddressSpace;
 import com.bitwig.extension.api.opensoundcontrol.OscModule;
 import com.bitwig.extension.controller.api.ControllerHost;
@@ -58,6 +59,8 @@ import de.mossgrabers.framework.utils.ConsoleLogger;
 public class HostImpl implements IHost
 {
     private static final Pattern               VERSION_PATTERN        = Pattern.compile ("(\\d+)\\.(\\d+)");
+    /** The font used by Bitwig, loaded from the folder resources/fonts. */
+    private static final String                FONT_FILE              = "Lato-Regular.ttf";
 
     private static final List<IDeviceMetadata> INSTRUMENT_METADATA    = new ArrayList<> ();
     private static final List<IDeviceMetadata> AUDIO_EFFECTS_METADATA = new ArrayList<> ();
@@ -91,7 +94,9 @@ public class HostImpl implements IHost
     }
 
     private final ControllerHost   host;
-    private final List<IUsbDevice> usbDevices = new ArrayList<> ();
+    private final List<IUsbDevice> usbDevices       = new ArrayList<> ();
+    private FontFace               fontFace         = null;
+    private boolean                isFontFaceLoaded = false;
 
 
     /**
@@ -255,7 +260,36 @@ public class HostImpl implements IHost
     @Override
     public IBitmap createBitmap (final int width, final int height)
     {
-        return new BitmapImpl (this.host.createBitmap (width, height, BitmapFormat.ARGB32));
+        // Load the font on first use, since the host is created before the extension is
+        // initialized
+        if (!this.isFontFaceLoaded)
+        {
+            this.isFontFaceLoaded = true;
+            this.fontFace = this.loadFontFace ();
+        }
+
+        return new BitmapImpl (this.host.createBitmap (width, height, BitmapFormat.ARGB32), this.fontFace);
+    }
+
+
+    /**
+     * Load the font for drawing texts. Without it texts are drawn with the default font of the
+     * platform.
+     *
+     * @return The font or null if it could not be loaded
+     */
+    private FontFace loadFontFace ()
+    {
+        try
+        {
+            // The path is relative to the folder resources/fonts
+            return this.host.loadFontFace (FONT_FILE);
+        }
+        catch (final RuntimeException ex)
+        {
+            this.host.println ("Could not load font " + FONT_FILE + ": " + ex.getMessage ());
+            return null;
+        }
     }
 
 

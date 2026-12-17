@@ -4,6 +4,8 @@
 
 package de.mossgrabers.bitwig.controller.ableton.push;
 
+import com.bitwig.extension.controller.api.ControllerHost;
+
 import de.mossgrabers.bitwig.framework.BitwigSetupFactory;
 import de.mossgrabers.bitwig.framework.configuration.SettingsUIImpl;
 import de.mossgrabers.bitwig.framework.daw.HostImpl;
@@ -14,8 +16,6 @@ import de.mossgrabers.controller.ableton.push.PushControllerSetup;
 import de.mossgrabers.controller.ableton.push.PushVersion;
 import de.mossgrabers.controller.ableton.push.controller.PushControlSurface;
 import de.mossgrabers.framework.controller.IControllerSetup;
-
-import com.bitwig.extension.controller.api.ControllerHost;
 
 
 /**

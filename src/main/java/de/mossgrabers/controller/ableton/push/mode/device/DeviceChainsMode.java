@@ -25,6 +25,10 @@ import de.mossgrabers.framework.utils.ButtonEvent;
  */
 public class DeviceChainsMode extends DeviceParamsMode
 {
+    /** Time to wait for the slot chain selection to become visible. */
+    private static final int SLOT_CHAIN_DELAY = 200;
+
+
     /**
      * Constructor.
      *
@@ -68,14 +72,47 @@ public class DeviceChainsMode extends DeviceParamsMode
             final String [] slotChains = cd.getSlotChains ();
             if (index >= slotChains.length)
                 return;
-            cd.selectSlotChain (slotChains[index]);
-            this.surface.getModeManager ().setActive (Modes.DEVICE_PARAMS);
+            final String slotChain = slotChains[index];
+            if (slotChain.equals (cd.getSelectedSlotChain ()))
+            {
+                this.enterSlotChain (cd, slotChain);
+                return;
+            }
+
+            // If the slot chain is empty is only known after it is selected
+            cd.setSelectedSlotChain (slotChain);
+            this.model.getHost ().scheduleTask (() -> this.enterSlotChain (cd, slotChain), SLOT_CHAIN_DELAY);
             return;
         }
 
         // LONG press - move upwards
         this.surface.setTriggerConsumed (ButtonID.get (ButtonID.ROW1_1, index));
         this.moveUp ();
+    }
+
+
+    /**
+     * Enter the selected slot chain. An empty slot chain cannot be entered since the cursor device
+     * can only be on a device, therefore the browser is opened to add one. The browser mode is
+     * activated by the browser observer.
+     *
+     * @param cd The cursor device
+     * @param slotChain The name of the slot chain
+     */
+    private void enterSlotChain (final ICursorDevice cd, final String slotChain)
+    {
+        // Selection not yet visible, the user needs to press again
+        if (!slotChain.equals (cd.getSelectedSlotChain ()))
+            return;
+
+        if (cd.isSelectedSlotChainEmpty ())
+        {
+            this.model.getBrowser ().addDeviceToSelectedSlotChain (cd);
+            return;
+        }
+
+        cd.selectSlotChain (slotChain);
+        this.surface.getModeManager ().setActive (Modes.DEVICE_PARAMS);
     }
 
 

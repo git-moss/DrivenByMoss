@@ -301,6 +301,15 @@ public class ElectraOneControlSurface extends AbstractElectraOneControlSurface<E
 
         synchronized (this.touchCombinationCommandsLock)
         {
+            for (final int [] pattern: this.shiftPatterns)
+            {
+                if (compareWithIgnore (this.knobStates, pattern))
+                {
+                    this.updateShift (true);
+                    return;
+                }
+            }
+
             for (final Map.Entry<int [], ElectraOneTouchCombinationCommand> e: this.commandPatterns.entrySet ())
             {
                 if (Arrays.equals (this.knobStates, e.getKey ()))
@@ -322,5 +331,23 @@ public class ElectraOneControlSurface extends AbstractElectraOneControlSurface<E
 
         // Prevent hanging states
         Arrays.fill (this.knobStates, 0);
+    }
+
+
+    /**
+     * Compares the two given arrays. If the pattern array contains a 2 at a position it is ignored.
+     *
+     * @param knobStates The state array
+     * @param touchPattern The pattern array
+     * @return True if pattern matches
+     */
+    private static boolean compareWithIgnore (final int [] knobStates, final int [] touchPattern)
+    {
+        for (int i = 0; i < touchPattern.length; i++)
+        {
+            if (touchPattern[i] != 2 && touchPattern[i] != knobStates[i])
+                return false;
+        }
+        return true;
     }
 }
