@@ -24,7 +24,7 @@ import de.mossgrabers.framework.utils.ButtonEvent;
  */
 public abstract class AbstractConfigurationMode extends BaseMode<IItem>
 {
-    protected final String [] menu       = new String []
+    protected final String [] menu       =
     {
         "Info",
         "Setup",
@@ -32,13 +32,13 @@ public abstract class AbstractConfigurationMode extends BaseMode<IItem>
         "Audio"
     };
 
-    private final Modes []    modesPush2 = new Modes []
+    private final Modes []    modesPush2 =
     {
         Modes.INFO,
         Modes.SETUP
     };
 
-    private final Modes []    modesPush3 = new Modes []
+    private final Modes []    modesPush3 =
     {
         Modes.INFO,
         Modes.SETUP,

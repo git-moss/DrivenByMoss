@@ -27,7 +27,7 @@ public class OxiOneConfiguration extends AbstractConfiguration
     public static final Integer       PAD_BRIGHTNESS           = Integer.valueOf (NEXT_SETTING_ID);
 
     private static final List<String> BRIGHTNESS_OPTIONS       = List.of ("10%", "25%", "50%", "65%", "75%", "90%", "100%");
-    private static final double []    BRIGHTNESS_VALUES        = new double []
+    private static final double []    BRIGHTNESS_VALUES        =
     {
         0.1,
         0.25,

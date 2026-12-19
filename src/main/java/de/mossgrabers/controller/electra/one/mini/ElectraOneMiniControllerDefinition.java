@@ -4,12 +4,12 @@
 
 package de.mossgrabers.controller.electra.one.mini;
 
+import java.util.List;
+import java.util.UUID;
+
 import de.mossgrabers.framework.controller.DefaultControllerDefinition;
 import de.mossgrabers.framework.utils.OperatingSystem;
 import de.mossgrabers.framework.utils.Pair;
-
-import java.util.List;
-import java.util.UUID;
 
 
 /**
@@ -20,6 +20,7 @@ import java.util.UUID;
 public class ElectraOneMiniControllerDefinition extends DefaultControllerDefinition
 {
     private static final String ELECTRA_CONTROLLER_ELECTRA_CTRL = "Electra Mini Electra CTRL";
+
 
     /**
      * Constructor.
@@ -50,12 +51,12 @@ public class ElectraOneMiniControllerDefinition extends DefaultControllerDefinit
                 }));
                 for (int i = 2; i < 10; i++)
                 {
-                    final String [] portInNames = new String []
+                    final String [] portInNames =
                     {
                         "Electra Mini #" + i,
                         "MIDIIN" + 3 * i + " (Electra Mini)"
                     };
-                    final String [] portOutNames = new String []
+                    final String [] portOutNames =
                     {
                         "Electra Mini #" + i,
                         "MIDIOUT" + 3 * i + " (Electra Mini)"
@@ -65,7 +66,7 @@ public class ElectraOneMiniControllerDefinition extends DefaultControllerDefinit
                 break;
 
             case MAC, MAC_ARM:
-                final String [] portNamesMac = new String []
+                final String [] portNamesMac =
                 {
                     "Electra Mini Electra Port 1",
                     ELECTRA_CONTROLLER_ELECTRA_CTRL
@@ -75,7 +76,7 @@ public class ElectraOneMiniControllerDefinition extends DefaultControllerDefinit
 
             default:
             case LINUX:
-                final String [] portNamesLinux = new String []
+                final String [] portNamesLinux =
                 {
                     "Electra Mini Electra Port 1",
                     ELECTRA_CONTROLLER_ELECTRA_CTRL

@@ -133,7 +133,7 @@ public class MarkerMode extends BaseMode<IMarker>
             if (i == 0)
                 display.setBlock (0, i, EDIT_MENU[i]);
             if (i == 6)
-                display.setCell (0, i, (!this.actionModeLaunch ? Push1Display.SELECT_ARROW : "") + EDIT_MENU[i]);
+                display.setCell (0, i, (this.actionModeLaunch ? "" : Push1Display.SELECT_ARROW) + EDIT_MENU[i]);
             if (i == 7)
                 display.setCell (0, i, (this.actionModeLaunch ? Push1Display.SELECT_ARROW : "") + EDIT_MENU[i]);
 

@@ -183,7 +183,7 @@ public class ExquisControlSurface extends AbstractControlSurface<ExquisConfigura
     public void setLED (final int ledID, final ColorEx color, final int fx)
     {
         final int [] intRGB127 = color.toIntRGB127 ();
-        final byte [] params = new byte []
+        final byte [] params =
         {
             (byte) ledID,
             (byte) intRGB127[0],

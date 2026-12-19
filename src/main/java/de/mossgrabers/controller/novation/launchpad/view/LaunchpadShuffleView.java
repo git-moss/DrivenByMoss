@@ -91,7 +91,7 @@ public class LaunchpadShuffleView extends ShuffleView<LaunchpadControlSurface, L
             return;
         final boolean isEight = rateParameter.getValue () == 0;
         this.padGrid.lightEx (2, 7, isEight ? LaunchpadColorManager.LAUNCHPAD_COLOR_BLUE_HI : LaunchpadColorManager.LAUNCHPAD_COLOR_GREY_HI);
-        this.padGrid.lightEx (3, 7, !isEight ? LaunchpadColorManager.LAUNCHPAD_COLOR_BLUE_HI : LaunchpadColorManager.LAUNCHPAD_COLOR_GREY_HI);
+        this.padGrid.lightEx (3, 7, isEight ? LaunchpadColorManager.LAUNCHPAD_COLOR_GREY_HI : LaunchpadColorManager.LAUNCHPAD_COLOR_BLUE_HI);
     }
 
 

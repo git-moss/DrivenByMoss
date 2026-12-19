@@ -17,7 +17,7 @@ import de.mossgrabers.framework.scale.Scales;
  */
 public class ChordIdentifier
 {
-    private static final Chord [] CHORDS = new Chord []
+    private static final Chord [] CHORDS =
     {
         new Chord ("C Major", 0, 4, 7),
         new Chord ("C# Major", 1, 5, 8),

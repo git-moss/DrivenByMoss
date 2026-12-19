@@ -25,7 +25,7 @@ public class EC4Configuration extends AbstractConfiguration
     /** Display log state. */
     public static final Integer    SETUP_SLOT                  = Integer.valueOf (NEXT_SETTING_ID);
 
-    private static final String [] SETUP_SLOTS                 = new String []
+    private static final String [] SETUP_SLOTS                 =
     {
         "1",
         "2",

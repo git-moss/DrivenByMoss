@@ -161,7 +161,7 @@ public class ElectraOneMiniMixerMode extends AbstractElectraOneMiniMode
                     if (this.surface.isShiftPressed ())
                         this.pushMode = Modes.REC_ARM;
                     else
-                        this.pushMode = this.pushMode != Modes.MUTE ? Modes.MUTE : Modes.SOLO;
+                        this.pushMode = this.pushMode == Modes.MUTE ? Modes.SOLO : Modes.MUTE;
                 }
                 break;
 

@@ -51,22 +51,22 @@ public class ElectraOneMiniControlSurface extends AbstractElectraOneControlSurfa
     //    "Triangle 3, 6, 8",
 
     // 0 = not touched, 1 = touched
-    private static final int [] TOUCH_PATTERN_LINEAR_1__3          = new int [] { 1, 1, 1, 0, 0, 0, 0, 0 };
-    private static final int [] TOUCH_PATTERN_LINEAR_2__4          = new int [] { 0, 1, 1, 1, 0, 0, 0, 0 };
-    private static final int [] TOUCH_PATTERN_LINEAR_5__7          = new int [] { 0, 0, 0, 0, 1, 1, 1, 0 };
-    private static final int [] TOUCH_PATTERN_LINEAR_6__8          = new int [] { 0, 0, 0, 0, 0, 1, 1, 1 };
-    private static final int [] TOUCH_PATTERN_LINEAR_LEFT_1_2_4    = new int [] { 1, 1, 0, 1, 0, 0, 0, 0 };
-    private static final int [] TOUCH_PATTERN_LINEAR_LEFT_5_6_8    = new int [] { 0, 0, 0, 0, 1, 1, 0, 1 };
-    private static final int [] TOUCH_PATTERN_LINEAR_RIGHT_1_3_4   = new int [] { 1, 0, 1, 1, 0, 0, 0, 0 };
-    private static final int [] TOUCH_PATTERN_LINEAR_RIGHT_5_7_8   = new int [] { 0, 0, 0, 0, 1, 0, 1, 1 };
-    private static final int [] TOUCH_PATTERN_CORNER_LEFT_1_2_5    = new int [] { 1, 1, 0, 0, 1, 0, 0, 0 };
-    private static final int [] TOUCH_PATTERN_CORNER_LEFT_2_3_6    = new int [] { 0, 1, 1, 0, 0, 1, 0, 0 };
-    private static final int [] TOUCH_PATTERN_CORNER_LEFT_3_4_7    = new int [] { 0, 0, 1, 1, 0, 0, 1, 0 };
-    private static final int [] TOUCH_PATTERN_CORNER_RIGHT_1_2_6   = new int [] { 1, 1, 0, 0, 0, 1, 0, 0 };
-    private static final int [] TOUCH_PATTERN_CORNER_RIGHT_2_3_7   = new int [] { 0, 1, 1, 0, 0, 0, 1, 0 };
-    private static final int [] TOUCH_PATTERN_CORNER_RIGHT_3_4_8   = new int [] { 0, 0, 1, 1, 0, 0, 0, 1 };
-    private static final int [] TOUCH_PATTERN_TRIANGLE_2_5_7       = new int [] { 0, 1, 0, 0, 1, 0, 1, 0 };
-    private static final int [] TOUCH_PATTERN_TRIANGLE_3_6_8       = new int [] { 0, 0, 1, 0, 0, 1, 0, 1 };
+    private static final int [] TOUCH_PATTERN_LINEAR_1__3          = { 1, 1, 1, 0, 0, 0, 0, 0 };
+    private static final int [] TOUCH_PATTERN_LINEAR_2__4          = { 0, 1, 1, 1, 0, 0, 0, 0 };
+    private static final int [] TOUCH_PATTERN_LINEAR_5__7          = { 0, 0, 0, 0, 1, 1, 1, 0 };
+    private static final int [] TOUCH_PATTERN_LINEAR_6__8          = { 0, 0, 0, 0, 0, 1, 1, 1 };
+    private static final int [] TOUCH_PATTERN_LINEAR_LEFT_1_2_4    = { 1, 1, 0, 1, 0, 0, 0, 0 };
+    private static final int [] TOUCH_PATTERN_LINEAR_LEFT_5_6_8    = { 0, 0, 0, 0, 1, 1, 0, 1 };
+    private static final int [] TOUCH_PATTERN_LINEAR_RIGHT_1_3_4   = { 1, 0, 1, 1, 0, 0, 0, 0 };
+    private static final int [] TOUCH_PATTERN_LINEAR_RIGHT_5_7_8   = { 0, 0, 0, 0, 1, 0, 1, 1 };
+    private static final int [] TOUCH_PATTERN_CORNER_LEFT_1_2_5    = { 1, 1, 0, 0, 1, 0, 0, 0 };
+    private static final int [] TOUCH_PATTERN_CORNER_LEFT_2_3_6    = { 0, 1, 1, 0, 0, 1, 0, 0 };
+    private static final int [] TOUCH_PATTERN_CORNER_LEFT_3_4_7    = { 0, 0, 1, 1, 0, 0, 1, 0 };
+    private static final int [] TOUCH_PATTERN_CORNER_RIGHT_1_2_6   = { 1, 1, 0, 0, 0, 1, 0, 0 };
+    private static final int [] TOUCH_PATTERN_CORNER_RIGHT_2_3_7   = { 0, 1, 1, 0, 0, 0, 1, 0 };
+    private static final int [] TOUCH_PATTERN_CORNER_RIGHT_3_4_8   = { 0, 0, 1, 1, 0, 0, 0, 1 };
+    private static final int [] TOUCH_PATTERN_TRIANGLE_2_5_7       = { 0, 1, 0, 0, 1, 0, 1, 0 };
+    private static final int [] TOUCH_PATTERN_TRIANGLE_3_6_8       = { 0, 0, 1, 0, 0, 1, 0, 1 };
     // @formatter:on
 
     private static final int [] []         TOUCH_PATTERNS                   =

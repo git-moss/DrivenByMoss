@@ -85,7 +85,7 @@ import de.mossgrabers.framework.view.Views;
  */
 public class OxiOneControllerSetup extends AbstractControllerSetup<OxiOneControlSurface, OxiOneConfiguration>
 {
-    private static final Views [] SEQUENCER_VIEWS = new Views []
+    private static final Views [] SEQUENCER_VIEWS =
     {
         Views.DRUM8,
         Views.DRUM_XOX,
@@ -243,7 +243,7 @@ public class OxiOneControllerSetup extends AbstractControllerSetup<OxiOneControl
                 if (event == ButtonEvent.UP)
                     this.surface.getModeManager ().setTemporary (Modes.TRANSPORT);
             }
-        }, 1, this.isMk2 ? OxiOneControlSurface.MK2_BUTTON_STOP : OxiOneControlSurface.MK1_BUTTON_STOP, () -> !t.isPlaying () ? 1 : 0);
+        }, 1, this.isMk2 ? OxiOneControlSurface.MK2_BUTTON_STOP : OxiOneControlSurface.MK1_BUTTON_STOP, () -> t.isPlaying () ? 0 : 1);
 
         final ConfiguredRecordCommand<OxiOneControlSurface, OxiOneConfiguration> recordCommand = new ConfiguredRecordCommand<> (this.model, surface);
         this.addButton (ButtonID.RECORD, "REC", recordCommand, 1, this.isMk2 ? OxiOneControlSurface.MK2_BUTTON_REC : OxiOneControlSurface.MK1_BUTTON_REC, () -> {

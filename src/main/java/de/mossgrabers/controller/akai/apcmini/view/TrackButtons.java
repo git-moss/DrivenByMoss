@@ -58,7 +58,7 @@ public class TrackButtons
                 return tb.getItem (index).isRecArm () ? APCminiControlSurface.APC_BUTTON_STATE_ON : APCminiControlSurface.APC_BUTTON_STATE_OFF;
 
             case APCminiControlSurface.TRACK_STATE_MUTE:
-                return !tb.getItem (index).isMute () ? APCminiControlSurface.APC_BUTTON_STATE_ON : APCminiControlSurface.APC_BUTTON_STATE_OFF;
+                return tb.getItem (index).isMute () ? APCminiControlSurface.APC_BUTTON_STATE_OFF : APCminiControlSurface.APC_BUTTON_STATE_ON;
 
             case APCminiControlSurface.TRACK_STATE_SELECT:
                 return tb.getItem (index).isSelected () ? APCminiControlSurface.APC_BUTTON_STATE_ON : APCminiControlSurface.APC_BUTTON_STATE_OFF;

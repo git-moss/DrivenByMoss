@@ -231,7 +231,7 @@ public abstract class AbstractElectraOneControlSurface<C extends AbstractElectra
      */
     public void setLoggingEnabled ()
     {
-        final byte [] content = new byte []
+        final byte [] content =
         {
             (byte) (this.configuration.isLogToConsoleEnabled () ? 0x01 : 0x00),
             0x00 // reserved
@@ -248,7 +248,7 @@ public abstract class AbstractElectraOneControlSurface<C extends AbstractElectra
      */
     public void setRepaintEnabled (final boolean enable)
     {
-        final byte [] content = new byte []
+        final byte [] content =
         {
             (byte) (enable ? 0x01 : 0x00),
             0x00 // reserved

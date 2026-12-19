@@ -4,6 +4,8 @@
 
 package de.mossgrabers.controller.novation.sl.view;
 
+import java.util.Optional;
+
 import de.mossgrabers.controller.novation.sl.SLConfiguration;
 import de.mossgrabers.controller.novation.sl.command.trigger.ButtonRowSelectCommand;
 import de.mossgrabers.controller.novation.sl.command.trigger.P2ButtonCommand;
@@ -23,8 +25,6 @@ import de.mossgrabers.framework.mode.Modes;
 import de.mossgrabers.framework.utils.ButtonEvent;
 import de.mossgrabers.framework.view.ControlOnlyView;
 import de.mossgrabers.framework.view.Views;
-
-import java.util.Optional;
 
 
 /**
@@ -472,7 +472,7 @@ public class ControlView extends ControlOnlyView<SLControlSurface, SLConfigurati
         switch (buttonID)
         {
             case ROW4_3:
-                return !transport.isPlaying () ? SLControlSurface.MKII_BUTTON_STATE_ON : SLControlSurface.MKII_BUTTON_STATE_OFF;
+                return transport.isPlaying () ? SLControlSurface.MKII_BUTTON_STATE_OFF : SLControlSurface.MKII_BUTTON_STATE_ON;
             case ROW4_4:
                 return transport.isPlaying () ? SLControlSurface.MKII_BUTTON_STATE_ON : SLControlSurface.MKII_BUTTON_STATE_OFF;
             case ROW4_5:

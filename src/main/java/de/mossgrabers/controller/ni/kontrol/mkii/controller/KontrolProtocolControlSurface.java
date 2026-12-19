@@ -168,7 +168,7 @@ public class KontrolProtocolControlSurface extends AbstractControlSurface<Kontro
 
     private static final double      TEN_NS_PER_MINUTE                = 60e8;
 
-    private static final byte []     NHIA_SYSEX_HEADER                = new byte []
+    private static final byte []     NHIA_SYSEX_HEADER                =
     {
         (byte) 0xF0,
         0x00,

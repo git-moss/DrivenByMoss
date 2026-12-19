@@ -35,11 +35,11 @@ public class DeviceInquiry
     private static final int     OFFSET_CONTENT_SHORT     = 6;
     private static final int     OFFSET_CONTENT_LONG      = 8;
 
-    private static final byte [] INQUIRY                  = new byte []
+    private static final byte [] INQUIRY                  =
     {
         (byte) 0xF0,
         (byte) 0x7E,
-        (byte) 0x7F,                                                   // Ignore device ID
+        (byte) 0x7F,                                           // Ignore device ID
         (byte) 0x06,
         (byte) 0x01,
         (byte) 0xF7

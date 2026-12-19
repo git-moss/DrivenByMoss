@@ -24,7 +24,7 @@ import de.mossgrabers.framework.usb.UsbException;
  */
 public class Kontrol1UsbDevice
 {
-    private static final byte [] []            UPPER_CHARACTERS          = new byte [] []
+    private static final byte [] []            UPPER_CHARACTERS          =
     {
         {
             (byte) 207,
@@ -132,7 +132,7 @@ public class Kontrol1UsbDevice
         }                                                                                          // Z
     };
 
-    private static final byte [] []            LOWER_CHARACTERS          = new byte [] []
+    private static final byte [] []            LOWER_CHARACTERS          =
     {
         {
             (byte) 207,
@@ -240,7 +240,7 @@ public class Kontrol1UsbDevice
         }                                                                                          // Z
     };
 
-    private static final byte [] []            NUMBERS                   = new byte [] []
+    private static final byte [] []            NUMBERS                   =
     {
         {
             (byte) 255,
@@ -284,43 +284,43 @@ public class Kontrol1UsbDevice
         }
     };
 
-    private static final byte []               MINUS                     = new byte []
+    private static final byte []               MINUS                     =
     {
         0,
         (byte) 24
     };
 
-    private static final byte []               PLUS                      = new byte []
+    private static final byte []               PLUS                      =
     {
         0,
         (byte) 90
     };
 
-    private static final byte []               PERCENT                   = new byte []
+    private static final byte []               PERCENT                   =
     {
         (byte) 153,
         (byte) 126
     };
 
-    private static final byte []               GREATER                   = new byte []
+    private static final byte []               GREATER                   =
     {
         0,
         (byte) 33
     };
 
-    private static final byte []               APOSTROPH                 = new byte []
+    private static final byte []               APOSTROPH                 =
     {
         (byte) 128,
         0
     };
 
-    private static final byte []               FWD_SLASH                 = new byte []
+    private static final byte []               FWD_SLASH                 =
     {
         0,
         (byte) 36
     };
 
-    private static final byte []               BWD_SLASH                 = new byte []
+    private static final byte []               BWD_SLASH                 =
     {
         0,
         (byte) 129

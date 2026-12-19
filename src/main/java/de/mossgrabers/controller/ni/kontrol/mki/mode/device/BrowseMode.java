@@ -4,6 +4,8 @@
 
 package de.mossgrabers.controller.ni.kontrol.mki.mode.device;
 
+import java.util.Locale;
+
 import de.mossgrabers.controller.ni.kontrol.mki.controller.Kontrol1ControlSurface;
 import de.mossgrabers.controller.ni.kontrol.mki.mode.AbstractKontrol1Mode;
 import de.mossgrabers.framework.command.trigger.BrowserCommand;
@@ -16,8 +18,6 @@ import de.mossgrabers.framework.daw.data.IBrowserColumn;
 import de.mossgrabers.framework.daw.data.IBrowserColumnItem;
 import de.mossgrabers.framework.daw.data.IItem;
 import de.mossgrabers.framework.utils.StringUtils;
-
-import java.util.Locale;
 
 
 /**
@@ -59,7 +59,7 @@ public class BrowseMode extends AbstractKontrol1Mode<IItem>
         if (!isTouched)
             return;
 
-        this.selectedColumn = this.selectedColumn != -1 ? -1 : index;
+        this.selectedColumn = this.selectedColumn == -1 ? index : -1;
 
         if (this.selectedColumn == -1)
         {

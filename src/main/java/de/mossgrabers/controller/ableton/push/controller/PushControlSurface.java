@@ -32,7 +32,7 @@ import de.mossgrabers.framework.utils.StringUtils;
  */
 public class PushControlSurface extends AbstractControlSurface<PushConfiguration>
 {
-    private static final int []      CHROMATIC_SCALE                      = new int []
+    private static final int []      CHROMATIC_SCALE                      =
     {
         0,
         1,

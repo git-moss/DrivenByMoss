@@ -21,7 +21,7 @@ import de.mossgrabers.framework.parameterprovider.track.SendParameterProvider;
  */
 public class XLTrackMixMode extends XLAbstractTrackMode
 {
-    private static final String []          MODE_NAMES                       = new String []
+    private static final String []          MODE_NAMES                       =
     {
         "Cursor Device Parameters",
         "Track Parameters",

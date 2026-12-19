@@ -567,7 +567,7 @@ public class MCUControllerSetup extends AbstractControllerSetup<MCUControlSurfac
                 }, 0, MCUControlSurface.MCU_EDIT, () -> this.configuration.areVuMetersEnabled ());
 
                 this.addLight (surface, OutputID.LED1, 0, MCUControlSurface.MCU_SMPTE_LED, () -> this.configuration.isDisplayTicks () ? 2 : 0);
-                this.addLight (surface, OutputID.LED2, 0, MCUControlSurface.MCU_BEATS_LED, () -> !this.configuration.isDisplayTicks () ? 2 : 0);
+                this.addLight (surface, OutputID.LED2, 0, MCUControlSurface.MCU_BEATS_LED, () -> this.configuration.isDisplayTicks () ? 0 : 2);
             }
 
             for (int i = 0; i < 8; i++)

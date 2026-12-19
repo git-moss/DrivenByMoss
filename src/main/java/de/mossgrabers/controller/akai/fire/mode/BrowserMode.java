@@ -4,6 +4,8 @@
 
 package de.mossgrabers.controller.akai.fire.mode;
 
+import java.util.Locale;
+
 import de.mossgrabers.controller.akai.fire.FireConfiguration;
 import de.mossgrabers.controller.akai.fire.controller.FireControlSurface;
 import de.mossgrabers.framework.controller.ButtonID;
@@ -17,8 +19,6 @@ import de.mossgrabers.framework.daw.data.IBrowserColumnItem;
 import de.mossgrabers.framework.daw.data.IItem;
 import de.mossgrabers.framework.featuregroup.AbstractParameterMode;
 import de.mossgrabers.framework.utils.StringUtils;
-
-import java.util.Locale;
 
 
 /**
@@ -121,7 +121,7 @@ public class BrowserMode extends AbstractParameterMode<FireControlSurface, FireC
             return;
 
         final String [] rows = new String [3];
-        final boolean [] sels = new boolean []
+        final boolean [] sels =
         {
             false,
             false,

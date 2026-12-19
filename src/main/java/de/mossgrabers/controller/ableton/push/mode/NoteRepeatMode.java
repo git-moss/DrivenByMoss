@@ -263,7 +263,7 @@ public class NoteRepeatMode extends BaseMode<IItem>
 
                 case 6:
                     if (this.host.supports (Capability.NOTE_REPEAT_IS_FREE_RUNNING))
-                        return !this.noteRepeat.isFreeRunning () ? hiColor : onColor;
+                        return this.noteRepeat.isFreeRunning () ? onColor : hiColor;
                     return offColor;
 
                 case 7:

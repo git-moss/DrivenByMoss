@@ -164,7 +164,7 @@ public class SessionViewSelectMode extends BaseMode<IItem>
             if (index == 6)
                 return modeManager.isActiveIgnoreTemporary (Modes.MARKERS) ? AbstractMode.BUTTON_COLOR_HI : AbstractFeatureGroup.BUTTON_COLOR_ON;
             if (index == 7)
-                return !modeManager.isActiveIgnoreTemporary (Modes.SESSION, Modes.MARKERS) ? AbstractMode.BUTTON_COLOR_HI : AbstractFeatureGroup.BUTTON_COLOR_ON;
+                return modeManager.isActiveIgnoreTemporary (Modes.SESSION, Modes.MARKERS) ? AbstractFeatureGroup.BUTTON_COLOR_ON : AbstractMode.BUTTON_COLOR_HI;
             return AbstractFeatureGroup.BUTTON_COLOR_OFF;
         }
 

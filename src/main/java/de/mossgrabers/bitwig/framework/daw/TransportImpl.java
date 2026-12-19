@@ -49,7 +49,7 @@ public class TransportImpl implements ITransport
 
     private static final String              ACTION_JUMP_TO_END      = "jump_to_end_of_arrangement";
 
-    private static final AutomationMode []   AUTOMATION_MODES        = new AutomationMode []
+    private static final AutomationMode []   AUTOMATION_MODES        =
     {
         AutomationMode.READ,
         AutomationMode.LATCH,

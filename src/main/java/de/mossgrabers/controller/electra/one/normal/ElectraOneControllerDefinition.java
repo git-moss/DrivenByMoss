@@ -4,12 +4,12 @@
 
 package de.mossgrabers.controller.electra.one.normal;
 
+import java.util.List;
+import java.util.UUID;
+
 import de.mossgrabers.framework.controller.DefaultControllerDefinition;
 import de.mossgrabers.framework.utils.OperatingSystem;
 import de.mossgrabers.framework.utils.Pair;
-
-import java.util.List;
-import java.util.UUID;
 
 
 /**
@@ -20,6 +20,7 @@ import java.util.UUID;
 public class ElectraOneControllerDefinition extends DefaultControllerDefinition
 {
     private static final String ELECTRA_CONTROLLER_ELECTRA_CTRL = "Electra Controller Electra CTRL";
+
 
     /**
      * Constructor.
@@ -50,12 +51,12 @@ public class ElectraOneControllerDefinition extends DefaultControllerDefinition
                 }));
                 for (int i = 2; i < 10; i++)
                 {
-                    final String [] portInNames = new String []
+                    final String [] portInNames =
                     {
                         "Electra Controller #" + i,
                         "MIDIIN" + 3 * i + " (Electra Controller)"
                     };
-                    final String [] portOutNames = new String []
+                    final String [] portOutNames =
                     {
                         "Electra Controller #" + i,
                         "MIDIOUT" + 3 * i + " (Electra Controller)"
@@ -65,7 +66,7 @@ public class ElectraOneControllerDefinition extends DefaultControllerDefinition
                 break;
 
             case MAC, MAC_ARM:
-                final String [] portNamesMac = new String []
+                final String [] portNamesMac =
                 {
                     "Electra Controller Electra Port 1",
                     ELECTRA_CONTROLLER_ELECTRA_CTRL
@@ -75,7 +76,7 @@ public class ElectraOneControllerDefinition extends DefaultControllerDefinition
 
             default:
             case LINUX:
-                final String [] portNamesLinux = new String []
+                final String [] portNamesLinux =
                 {
                     "Electra Controller Electra Port",
                     ELECTRA_CONTROLLER_ELECTRA_CTRL

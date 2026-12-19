@@ -29,7 +29,7 @@ public class KontrolProtocolConfiguration extends AbstractConfiguration
 
     private static final String    CATEGORY_NAVIGATION        = "Navigation";
 
-    private static final String [] DAW_NAMES                  = new String []
+    private static final String [] DAW_NAMES                  =
     {
         "Generic",
         "Bitwig",

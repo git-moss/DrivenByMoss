@@ -21,7 +21,7 @@ import de.mossgrabers.framework.daw.midi.ArpeggiatorMode;
 public class ExquisConfiguration extends AbstractConfiguration
 {
     /** The scales available on the Exquis. */
-    public static final String [] EXQUISE_SCALES = new String []
+    public static final String [] EXQUISE_SCALES =
     {
         "Major",
         "Natural Minor",

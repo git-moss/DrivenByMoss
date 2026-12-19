@@ -575,7 +575,7 @@ public interface Configuration
 
     /**
      * Is double clicking the PLAY button enabled?
-     * 
+     *
      * @return True if enabled
      */
     boolean isEnableDoubleClickPlayButton ();
@@ -583,7 +583,7 @@ public interface Configuration
 
     /**
      * Is double clicking the STOP button enabled?
-     * 
+     *
      * @return True if enabled
      */
     boolean isEnableDoubleClickStopButton ();
