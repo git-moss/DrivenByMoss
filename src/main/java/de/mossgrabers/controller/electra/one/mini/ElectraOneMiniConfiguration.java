@@ -53,9 +53,10 @@ public class ElectraOneMiniConfiguration extends AbstractElectraOneConfiguration
     /** Select transport mode. */
     public static final int        ELECTRA_ONE_FUNC_MODE_TRANSPORT = 3;
     /** Execute an action. */
-    public static final int        ELECTRA_ONE_FUNC_MODE_ACTION    = 25;
+    public static final int        ELECTRA_ONE_FUNC_MODE_ACTION    = 19;
 
-    private static final int       FOOTSWITCH_CMDS_OFFSET          = ELECTRA_ONE_FUNC_MODE_TRANSPORT + 1;
+    /** The index of the first footswitch function. */
+    public static final int        FOOTSWITCH_CMDS_OFFSET          = ELECTRA_ONE_FUNC_MODE_TRANSPORT + 1;
 
     private static final int []    ASSIGNABLE_BUTTON_DEFAULTS      =
     {

@@ -260,7 +260,7 @@ public class TrackImpl extends ChannelImpl implements ITrack
     @Override
     public void setMonitor (final boolean value)
     {
-        this.track.monitorMode ().set (MONITOR_MODE_ON);
+        this.track.monitorMode ().set (value ? MONITOR_MODE_ON : MONITOR_MODE_OFF);
     }
 
 

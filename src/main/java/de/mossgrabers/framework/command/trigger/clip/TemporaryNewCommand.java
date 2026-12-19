@@ -42,6 +42,6 @@ public class TemporaryNewCommand<S extends IControlSurface<C>, C extends Configu
     protected int getClipLength ()
     {
         final double quartersPerMeasure = this.model.getTransport ().getQuartersPerMeasure ();
-        return (int) (this.clipLength < 2 ? Math.pow (2, this.clipLength) : Math.pow (2, this.clipLength - 2.0) * quartersPerMeasure);
+        return (int) Math.ceil (this.clipLength < 2 ? Math.pow (2, this.clipLength) : Math.pow (2, this.clipLength - 2.0) * quartersPerMeasure);
     }
 }

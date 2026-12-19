@@ -651,9 +651,9 @@ public interface ITransport extends IObserverManagement
     /**
      * Get the quarters per measure calculated from the numerator and denominator.
      *
-     * @return The quarters per measure.
+     * @return The quarters per measure. Might not be a whole number, e.g. 3.5 for 7/8
      */
-    int getQuartersPerMeasure ();
+    double getQuartersPerMeasure ();
 
 
     /**

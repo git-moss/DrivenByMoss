@@ -47,8 +47,8 @@ public class NoteGenerator
 
         // Bjorklund algorithm
         final int [] pattern = new int [length];
-        final int [] counts = new int [length];
-        final int [] remainders = new int [length];
+        final int [] counts = new int [length + 1];
+        final int [] remainders = new int [length + 1];
 
         int divisor = length - effectivePulses;
         remainders[0] = effectivePulses;

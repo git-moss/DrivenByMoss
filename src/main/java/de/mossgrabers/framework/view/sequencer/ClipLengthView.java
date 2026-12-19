@@ -170,6 +170,6 @@ public class ClipLengthView<S extends IControlSurface<C>, C extends Configuratio
 
     private double getQuartersPerPad ()
     {
-        return this.transport.getQuartersPerMeasure () / (double) PAD_RESOLUTIONS[this.padResolution];
+        return this.transport.getQuartersPerMeasure () / PAD_RESOLUTIONS[this.padResolution];
     }
 }

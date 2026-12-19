@@ -87,13 +87,13 @@ public class ClipModule extends AbstractModule
             case TAG_NAME:
                 if (value != null && cursorClip.doesExist ())
                     cursorClip.setName (value.toString ());
-                break;
+                return;
 
             case TAG_COLOR:
                 final Optional<ColorEx> color = matchColor (toString (value));
                 if (color.isPresent () && cursorClip.doesExist ())
                     cursorClip.setColor (color.get ());
-                break;
+                return;
 
             default:
                 // Fall through

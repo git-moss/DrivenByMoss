@@ -168,10 +168,10 @@ public class MCUControllerSetup extends AbstractControllerSetup<MCUControlSurfac
 
     private static final Set<Modes>                               VALUE_MODES      = EnumSet.of (Modes.VOLUME, Modes.PAN, Modes.TRACK, Modes.SEND1, Modes.SEND2, Modes.SEND3, Modes.SEND4, Modes.SEND5, Modes.SEND6, Modes.SEND7, Modes.SEND8, Modes.DEVICE_PARAMS, Modes.EQ_DEVICE_PARAMS, Modes.INSTRUMENT_DEVICE_PARAMS, Modes.PROJECT_PARAMETERS, Modes.TRACK_PARAMETERS);
 
-    private final int []                                          vuValues         = new int [32];
-    private final int []                                          vuValuesRight    = new int [32];
+    private final int []                                          vuValues;
+    private final int []                                          vuValuesRight;
     private final int []                                          masterVuValues   = new int [2];
-    private final int []                                          faderValues      = new int [32];
+    private final int []                                          faderValues;
     private int                                                   masterFaderValue = -1;
     private final int                                             numMCUDevices;
     private final IValueChanger                                   encoderValueChanger;
@@ -194,7 +194,13 @@ public class MCUControllerSetup extends AbstractControllerSetup<MCUControlSurfac
 
         this.numMCUDevices = numMCUDevices;
 
+        final int numChannels = 8 * numMCUDevices;
+        this.vuValues = new int [numChannels];
+        this.vuValuesRight = new int [numChannels];
+        this.faderValues = new int [numChannels];
+
         Arrays.fill (this.vuValues, -1);
+        Arrays.fill (this.vuValuesRight, -1);
         Arrays.fill (this.faderValues, -1);
         Arrays.fill (this.masterVuValues, -1);
 
@@ -849,23 +855,24 @@ public class MCUControllerSetup extends AbstractControllerSetup<MCUControlSurfac
             final int extenderOffset = pinLastDevice ? 0 : surface.getExtenderOffset ();
             for (int i = 0; i < 8; i++)
             {
-                final int channel = extenderOffset + i;
-                final IChannel track = channelBank.getItem (channel);
+                final IChannel track = channelBank.getItem (extenderOffset + i);
+                // Always use the position of the device, also if the FX tracks are pinned to it
+                final int position = surface.getExtenderOffset () + i;
 
                 if (vuMeterStyle == VUMeterStyle.ASPARION)
                 {
                     final int vuLeft = track.getVuLeft ();
                     final int scaledVuLeft = this.scaleVU (vuLeft);
-                    if (this.vuValues[channel] != scaledVuLeft || alwaysSendVuMeters)
+                    if (this.vuValues[position] != scaledVuLeft || alwaysSendVuMeters)
                     {
-                        this.vuValues[channel] = scaledVuLeft;
+                        this.vuValues[position] = scaledVuLeft;
                         this.sendVUValue (output, i, scaledVuLeft, track.getVuLeftClipState (), false);
                     }
                     final int vuRight = track.getVuRight ();
                     final int scaledVuRight = this.scaleVU (vuRight);
-                    if (this.vuValuesRight[channel] != scaledVuRight || alwaysSendVuMeters)
+                    if (this.vuValuesRight[position] != scaledVuRight || alwaysSendVuMeters)
                     {
-                        this.vuValuesRight[channel] = scaledVuRight;
+                        this.vuValuesRight[position] = scaledVuRight;
                         this.sendVUValue (output, i, scaledVuRight, track.getVuRightClipState (), true);
                     }
                 }
@@ -873,9 +880,9 @@ public class MCUControllerSetup extends AbstractControllerSetup<MCUControlSurfac
                 {
                     final int vu = track.getVu ();
                     final int scaledVu = this.scaleVU (vu);
-                    if (this.vuValues[channel] != scaledVu || alwaysSendVuMeters)
+                    if (this.vuValues[position] != scaledVu || alwaysSendVuMeters)
                     {
-                        this.vuValues[channel] = scaledVu;
+                        this.vuValues[position] = scaledVu;
                         this.sendVUValue (output, i, scaledVu, track.getVuClipState (), false);
                     }
                 }

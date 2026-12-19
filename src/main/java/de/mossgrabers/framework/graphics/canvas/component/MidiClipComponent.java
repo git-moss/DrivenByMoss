@@ -26,7 +26,7 @@ import de.mossgrabers.framework.utils.StringUtils;
 public class MidiClipComponent implements IComponent
 {
     private final INoteClip    clip;
-    private final int          quartersPerMeasure;
+    private final double       quartersPerMeasure;
     private final NotePosition activePosition;
 
 
@@ -37,7 +37,7 @@ public class MidiClipComponent implements IComponent
      * @param quartersPerMeasure The quarters of a measure
      * @param activePosition The position of a note which should be marked as active
      */
-    public MidiClipComponent (final INoteClip clip, final int quartersPerMeasure, final NotePosition activePosition)
+    public MidiClipComponent (final INoteClip clip, final double quartersPerMeasure, final NotePosition activePosition)
     {
         this.clip = clip;
         this.quartersPerMeasure = quartersPerMeasure;

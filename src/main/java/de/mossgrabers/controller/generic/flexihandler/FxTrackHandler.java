@@ -264,14 +264,14 @@ public class FxTrackHandler extends AbstractHandler
 
         switch (command)
         {
-            case TRACK_SELECT_PREVIOUS_BANK_PAGE:
+            case FX_TRACK_SELECT_PREVIOUS_BANK_PAGE:
                 return toMidiValue (effectTrackBank.canScrollPageBackwards ());
-            case TRACK_SELECT_NEXT_BANK_PAGE:
+            case FX_TRACK_SELECT_NEXT_BANK_PAGE:
                 return toMidiValue (effectTrackBank.canScrollPageForwards ());
 
-            case TRACK_SELECT_PREVIOUS_TRACK, TRACK_SCROLL_BANK_PAGE_BY_1_LEFT:
+            case FX_TRACK_SELECT_PREVIOUS_TRACK, FX_TRACK_SCROLL_BANK_PAGE_BY_1_LEFT:
                 return toMidiValue (effectTrackBank.canScrollBackwards ());
-            case TRACK_SELECT_NEXT_TRACK, TRACK_SCROLL_BANK_PAGE_BY_1_RIGHT:
+            case FX_TRACK_SELECT_NEXT_TRACK, FX_TRACK_SCROLL_BANK_PAGE_BY_1_RIGHT:
                 return toMidiValue (effectTrackBank.canScrollForwards ());
 
             case FX_TRACK_1_SELECT, FX_TRACK_2_SELECT, FX_TRACK_3_SELECT, FX_TRACK_4_SELECT, FX_TRACK_5_SELECT, FX_TRACK_6_SELECT, FX_TRACK_7_SELECT, FX_TRACK_8_SELECT:
@@ -370,12 +370,12 @@ public class FxTrackHandler extends AbstractHandler
                     this.scrollTrackRight (false);
                 break;
 
-            case TRACK_SCROLL_BANK_PAGE_BY_1_LEFT:
+            case FX_TRACK_SCROLL_BANK_PAGE_BY_1_LEFT:
                 if (isButtonPressed)
                     effectTrackBank.scrollBackwards ();
                 break;
 
-            case TRACK_SCROLL_BANK_PAGE_BY_1_RIGHT:
+            case FX_TRACK_SCROLL_BANK_PAGE_BY_1_RIGHT:
                 if (isButtonPressed)
                     effectTrackBank.scrollForwards ();
                 break;

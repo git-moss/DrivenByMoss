@@ -20,6 +20,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import de.mossgrabers.controller.electra.one.base.AbstractElectraOneConfiguration;
+import de.mossgrabers.controller.electra.one.base.mode.AbstractElectraOneBaseMode;
 import de.mossgrabers.controller.electra.one.normal.mode.AbstractElectraOneMode;
 import de.mossgrabers.framework.controller.AbstractControlSurface;
 import de.mossgrabers.framework.controller.color.ColorEx;
@@ -499,7 +500,7 @@ public abstract class AbstractElectraOneControlSurface<C extends AbstractElectra
                 this.knobStates[potID] = data[SUB_CMD_START_POS + 4];
 
                 final IMode active = this.modeManager.getActive ();
-                if (active instanceof final AbstractElectraOneMode electraMode)
+                if (active instanceof final AbstractElectraOneBaseMode<?, ?> electraMode)
                     electraMode.setEditing (controlID, this.knobStates[potID] > 0);
                 this.matchStates ();
                 break;
@@ -714,8 +715,10 @@ public abstract class AbstractElectraOneControlSurface<C extends AbstractElectra
     private void setOffline ()
     {
         this.host.println ("Going offline...");
+        // Might already be offline
+        if (this.isOnline)
+            this.activeMode = this.modeManager.getActiveID ();
         this.isOnline = false;
-        this.activeMode = this.modeManager.getActiveID ();
         this.modeManager.setActive (Modes.DUMMY);
     }
 

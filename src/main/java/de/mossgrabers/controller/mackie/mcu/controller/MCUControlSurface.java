@@ -502,7 +502,7 @@ public class MCUControlSurface extends AbstractControlSurface<MCUConfiguration>
                 {
                     final int [] rgb = colors[i].toIntRGB127 ();
                     if (Arrays.compare (rgb, this.currentAsparionColors[i]) == 0)
-                        return;
+                        continue;
                     this.currentAsparionColors[i] = rgb;
 
                     final int note = 0x20 + i;

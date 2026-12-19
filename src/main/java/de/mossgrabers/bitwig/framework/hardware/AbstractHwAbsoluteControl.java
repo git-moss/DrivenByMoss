@@ -196,9 +196,9 @@ public abstract class AbstractHwAbsoluteControl<T extends AbsoluteHardwareContro
 
         if (this.pitchbendCommand != null)
         {
-            final double v = value * 16383.0;
-            final int data1 = (int) Math.min (127, Math.round (v % 128.0));
-            final int data2 = (int) Math.min (127, Math.round (v / 128.0));
+            final int v = Math.clamp (Math.round (value * 16383.0), 0, 16383);
+            final int data1 = v % 128;
+            final int data2 = v / 128;
             this.pitchbendCommand.onPitchbend (data1, data2);
         }
     }

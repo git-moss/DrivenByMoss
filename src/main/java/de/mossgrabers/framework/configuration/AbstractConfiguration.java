@@ -780,9 +780,9 @@ public abstract class AbstractConfiguration implements Configuration
 
     /** {@inheritDoc} */
     @Override
-    public int getNewClipLenghthInBeats (final int quartersPerMeasure)
+    public int getNewClipLenghthInBeats (final double quartersPerMeasure)
     {
-        return (int) (this.newClipLength < 2 ? Math.pow (2, this.newClipLength) : Math.pow (2, this.newClipLength - 2.0) * quartersPerMeasure);
+        return (int) Math.ceil (this.newClipLength < 2 ? Math.pow (2, this.newClipLength) : Math.pow (2, this.newClipLength - 2.0) * quartersPerMeasure);
     }
 
 

@@ -295,7 +295,7 @@ public abstract class AbstractNoteSequencerView<S extends IControlSurface<C>, C 
         final double loopStart = clip.getLoopStart ();
         final int loopStartPad = (int) Math.ceil (loopStart / lengthOfOnePad);
         final int loopEndPad = (int) Math.ceil ((loopStart + clip.getLoopLength ()) / lengthOfOnePad);
-        final int currentPage = step / this.numDisplayCols;
+        final int currentPage = step < 0 ? -1 : step / this.numDisplayCols;
         for (int pad = 0; pad < this.numDisplayCols; pad++)
             gridPad.lightEx (pad, 0, this.getPageColor (loopStartPad, loopEndPad, currentPage, clip.getEditPage (), pad));
     }

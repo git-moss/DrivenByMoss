@@ -113,7 +113,7 @@ public class SceneModule extends AbstractModule
                         break;
 
                     case "launchAlt":
-                        scene.launch (isTrigger (value), false);
+                        scene.launch (isTrigger (value), true);
                         break;
 
                     case TAG_DUPLICATE:

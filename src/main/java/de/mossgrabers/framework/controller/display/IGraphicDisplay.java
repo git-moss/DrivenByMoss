@@ -54,7 +54,7 @@ public interface IGraphicDisplay extends IDisplay
      * @param quartersPerMeasure The quarters of a measure
      * @param activePosition The position of a note which should be marked as active
      */
-    void setMidiClipElement (INoteClip clip, int quartersPerMeasure, NotePosition activePosition);
+    void setMidiClipElement (INoteClip clip, double quartersPerMeasure, NotePosition activePosition);
 
 
     /**

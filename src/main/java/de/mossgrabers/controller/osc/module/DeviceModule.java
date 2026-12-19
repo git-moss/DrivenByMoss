@@ -415,11 +415,11 @@ public class DeviceModule extends AbstractModule
 
             case "drumpad":
                 if (device.hasDrumPads ())
-                    this.parseLayerOrDrumpad (device, path, value);
+                    this.parseLayerOrDrumpad (device, device.getDrumPadBank (), path, value);
                 break;
 
             case "layer":
-                this.parseLayerOrDrumpad (device, path, value);
+                this.parseLayerOrDrumpad (device, device.getLayerBank (), path, value);
                 break;
 
             default:
@@ -500,10 +500,8 @@ public class DeviceModule extends AbstractModule
     }
 
 
-    private void parseLayerOrDrumpad (final ISpecificDevice device, final LinkedList<String> path, final Object value) throws MissingCommandException, UnknownCommandException, IllegalParameterException
+    private void parseLayerOrDrumpad (final ISpecificDevice device, final ILayerBank layerBank, final LinkedList<String> path, final Object value) throws MissingCommandException, UnknownCommandException, IllegalParameterException
     {
-        final ILayerBank layerBank = device.getLayerBank ();
-
         final String command = getSubCommand (path);
         try
         {
@@ -517,7 +515,7 @@ public class DeviceModule extends AbstractModule
             {
                 layerNo = Integer.parseInt (command) - 1;
             }
-            this.parseDeviceLayerValue (device, layerNo, path, value);
+            this.parseDeviceLayerValue (layerBank, layerNo, path, value);
         }
         catch (final NumberFormatException ex)
         {
@@ -558,10 +556,9 @@ public class DeviceModule extends AbstractModule
     }
 
 
-    private void parseDeviceLayerValue (final ISpecificDevice cursorDevice, final int layerIndex, final LinkedList<String> path, final Object value) throws UnknownCommandException, IllegalParameterException, MissingCommandException
+    private void parseDeviceLayerValue (final ILayerBank layerBank, final int layerIndex, final LinkedList<String> path, final Object value) throws UnknownCommandException, IllegalParameterException, MissingCommandException
     {
         final String command = getSubCommand (path);
-        final ILayerBank layerBank = cursorDevice.getLayerBank ();
         if (layerIndex >= layerBank.getPageSize ())
         {
             this.host.println ("Layer or drumpad index larger than page size: " + layerIndex);

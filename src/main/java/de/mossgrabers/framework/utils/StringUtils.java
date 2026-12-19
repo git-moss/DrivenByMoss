@@ -426,7 +426,7 @@ public class StringUtils
      * @param includeFrames Add the frames (ticks) if true
      * @return The formatted text
      */
-    public static String formatMeasures (final int quartersPerMeasure, final double beats, final int startOffset, final boolean includeFrames)
+    public static String formatMeasures (final double quartersPerMeasure, final double beats, final int startOffset, final boolean includeFrames)
     {
         return formatMeasures (quartersPerMeasure, beats, startOffset, includeFrames, "%d.%d.%d", "%d.%d.%d:%03d");
     }
@@ -442,7 +442,7 @@ public class StringUtils
      * @param includeFrames Add the frames (ticks) if true
      * @return The formatted text
      */
-    public static String formatMeasuresLong (final int quartersPerMeasure, final double beats, final int startOffset, final boolean includeFrames)
+    public static String formatMeasuresLong (final double quartersPerMeasure, final double beats, final int startOffset, final boolean includeFrames)
     {
         return formatMeasures (quartersPerMeasure, beats, startOffset, includeFrames, "%03d.%d.%d", "%d.%02d.%02d:%02d");
     }
@@ -476,7 +476,7 @@ public class StringUtils
     }
 
 
-    private static String formatMeasures (final int quartersPerMeasure, final double beats, final int startOffset, final boolean includeFrames, final String shortFormat, final String longFormat)
+    private static String formatMeasures (final double quartersPerMeasure, final double beats, final int startOffset, final boolean includeFrames, final String shortFormat, final String longFormat)
     {
         final int measure = (int) Math.floor (beats / quartersPerMeasure);
         double t = beats - measure * quartersPerMeasure;

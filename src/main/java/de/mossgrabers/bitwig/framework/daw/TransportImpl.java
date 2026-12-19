@@ -881,9 +881,9 @@ public class TransportImpl implements ITransport
 
     /** {@inheritDoc} */
     @Override
-    public int getQuartersPerMeasure ()
+    public double getQuartersPerMeasure ()
     {
-        return 4 * this.getNumerator () / this.getDenominator ();
+        return 4.0 * this.getNumerator () / this.getDenominator ();
     }
 
 
@@ -973,7 +973,7 @@ public class TransportImpl implements ITransport
     private static BeatTimeFormatter formatAsBeats (final int offset)
     {
         return (beatTime, isAbsolute, timeSignatureNumerator, timeSignatureDenominator, timeSignatureTicks) -> {
-            final int quartersPerMeasure = 4 * timeSignatureNumerator / timeSignatureDenominator;
+            final double quartersPerMeasure = 4.0 * timeSignatureNumerator / timeSignatureDenominator;
             return StringUtils.formatMeasuresLong (quartersPerMeasure, beatTime, offset, true);
         };
     }
@@ -989,6 +989,7 @@ public class TransportImpl implements ITransport
             if (inverseContentPerPixel < entry.getKey ().doubleValue ())
                 return entry.getValue ().doubleValue ();
         }
-        return 800000.0;
+        // Use the finest resolution if zoomed in even further
+        return 1.0 / 65536;
     }
 }

@@ -1180,7 +1180,7 @@ public class CursorClipImpl implements INoteClip
                 for (int chn = channelStart; chn < channelEnd; chn++)
                 {
                     if (data[chn] != null && data[chn][step] != null && data[chn][step][row] != null && data[chn][step][row].getState () == StepState.START)
-                        return new NotePosition (channel, step, row);
+                        return new NotePosition (chn, step, row);
                 }
             }
         }
@@ -1206,7 +1206,7 @@ public class CursorClipImpl implements INoteClip
                 for (int chn = channelStart; chn < channelEnd; chn++)
                 {
                     if (data[chn] != null && data[chn][step] != null && data[chn][step][row] != null && data[chn][step][row].getState () == StepState.START)
-                        return new NotePosition (channel, step, row);
+                        return new NotePosition (chn, step, row);
                 }
             }
         }

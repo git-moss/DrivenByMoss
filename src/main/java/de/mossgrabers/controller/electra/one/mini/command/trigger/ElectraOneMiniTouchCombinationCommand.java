@@ -78,6 +78,6 @@ public class ElectraOneMiniTouchCombinationCommand extends FootswitchCommand<Ele
     protected int getSetting ()
     {
         // Only to be used by base class!
-        return this.surface.getConfiguration ().getAssignable (this.index) - 10;
+        return this.surface.getConfiguration ().getAssignable (this.index) - ElectraOneMiniConfiguration.FOOTSWITCH_CMDS_OFFSET;
     }
 }

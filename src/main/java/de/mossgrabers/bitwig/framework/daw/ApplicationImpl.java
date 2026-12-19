@@ -43,7 +43,7 @@ public class ApplicationImpl implements IApplication
         this.arranger = arranger;
 
         this.horizontalZoomParameter = new ZoomParameter (valueChanger, this, true);
-        this.verticalZoomParameter = new ZoomParameter (valueChanger, this, true);
+        this.verticalZoomParameter = new ZoomParameter (valueChanger, this, false);
 
         this.application.canUndo ().markInterested ();
         this.application.canRedo ().markInterested ();

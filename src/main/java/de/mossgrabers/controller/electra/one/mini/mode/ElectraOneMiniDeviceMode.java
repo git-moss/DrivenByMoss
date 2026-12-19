@@ -13,7 +13,6 @@ import de.mossgrabers.framework.controller.color.ColorEx;
 import de.mossgrabers.framework.daw.IModel;
 import de.mossgrabers.framework.daw.data.ICursorDevice;
 import de.mossgrabers.framework.daw.data.IDevice;
-import de.mossgrabers.framework.daw.data.ITrack;
 import de.mossgrabers.framework.daw.data.bank.IDeviceBank;
 import de.mossgrabers.framework.daw.data.bank.IParameterBank;
 import de.mossgrabers.framework.daw.data.bank.IParameterPageBank;
@@ -43,9 +42,9 @@ public class ElectraOneMiniDeviceMode extends AbstractElectraOneMiniMode
         MAIN_MODES.put (Modes.PROJECT_PARAMETERS, "PROJECT");
         MAIN_MODES.put (Modes.TRACK_PARAMETERS, "TRACK");
 
-        MAIN_COLORS.put (Modes.VOLUME, ColorEx.BLUE);
-        MAIN_COLORS.put (Modes.PAN, ColorEx.DARK_PURPLE);
-        MAIN_COLORS.put (Modes.TRACK, ColorEx.DARK_YELLOW);
+        MAIN_COLORS.put (Modes.DEVICE_PARAMS, ColorEx.BLUE);
+        MAIN_COLORS.put (Modes.PROJECT_PARAMETERS, ColorEx.DARK_PURPLE);
+        MAIN_COLORS.put (Modes.TRACK_PARAMETERS, ColorEx.DARK_YELLOW);
     }
 
     private final BankParameterProvider bankParameterProvider;
@@ -93,20 +92,18 @@ public class ElectraOneMiniDeviceMode extends AbstractElectraOneMiniMode
         if (event != ButtonEvent.DOWN)
             return;
 
-        final Optional<ITrack> trackOpt = this.getTrack (column);
-        if (trackOpt.isEmpty ())
-            return;
-
         if (this.surface.isShiftPressed ())
         {
             // Select device 1-8 on the current track
-            final IDevice device = this.model.getCursorDevice ().getDeviceBank ().getItem (column);
+            final ICursorDevice cursorDevice = this.model.getCursorDevice ();
+            final IDevice device = cursorDevice.getDeviceBank ().getItem (column);
 
             if (device.doesExist () && !device.isSelected ())
                 device.select ();
             this.setParameterProvider (this.bankParameterProvider);
             this.bindControls ();
             this.turnMode = Modes.DEVICE_PARAMS;
+            this.parameterBank = cursorDevice.getParameterBank ();
             return;
         }
 

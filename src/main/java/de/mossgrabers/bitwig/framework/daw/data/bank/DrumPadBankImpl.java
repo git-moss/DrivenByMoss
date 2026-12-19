@@ -59,6 +59,7 @@ public class DrumPadBankImpl extends AbstractChannelBankImpl<DrumPadBank, ILayer
             drumPadImpl.getDeviceChain ().addIsSelectedInEditorObserver (isSelected -> this.notifySelectionObservers (index, isSelected));
         }
 
+        drumPadBank.hasMutedPads ().markInterested ();
         drumPadBank.hasSoloedPads ().markInterested ();
     }
 

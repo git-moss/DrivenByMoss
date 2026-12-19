@@ -870,7 +870,7 @@ public abstract class AbstractDrumView<S extends IControlSurface<C>, C extends C
         final double loopStart = clip.getLoopStart ();
         final int loopStartPad = (int) Math.ceil (loopStart / lengthOfOnePad);
         final int loopEndPad = (int) Math.ceil ((loopStart + clip.getLoopLength ()) / lengthOfOnePad);
-        final int currentPage = step / this.sequencerSteps;
+        final int currentPage = step < 0 ? -1 : step / this.sequencerSteps;
         final int numOfPages = this.getNumberOfAvailablePages ();
         final IPadGrid padGrid = this.surface.getPadGrid ();
         for (int pad = 0; pad < numOfPages; pad++)

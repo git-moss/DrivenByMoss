@@ -220,7 +220,7 @@ public abstract class AbstractGraphicDisplay implements IGraphicDisplay
 
     /** {@inheritDoc} */
     @Override
-    public void setMidiClipElement (final INoteClip clip, final int quartersPerMeasure, final NotePosition activePosition)
+    public void setMidiClipElement (final INoteClip clip, final double quartersPerMeasure, final NotePosition activePosition)
     {
         this.addElement (new MidiClipComponent (clip, quartersPerMeasure, activePosition));
     }

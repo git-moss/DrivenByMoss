@@ -246,7 +246,7 @@ public class ElectraOneMiniMixerMode extends AbstractElectraOneMiniMode
                                 {
                                     value = send.getValue ();
                                     valueText = send.getDisplayedValue (15);
-                                    label = "S" + (column + 1) + ": " + send.getName (11);
+                                    label = "S" + (column - 1) + ": " + send.getName (11);
                                 }
                                 else
                                     color = ColorEx.BLACK;
