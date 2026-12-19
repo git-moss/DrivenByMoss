@@ -256,194 +256,130 @@ public class PushConfiguration extends AbstractConfiguration implements IGraphic
     }
 
     /** Options for the MPE in-tune location options. */
-    public static final String [] IN_TUNE_LOCATION_OPTIONS    =
-    {
-        "Pad",
-        "Finger"
-    };
+    public static final List<String> IN_TUNE_LOCATION_OPTIONS    = List.of ("Pad", "Finger");
 
     /** Options for the MPE in-tune width options. */
-    public static final String [] IN_TUNE_WIDTH_OPTIONS       =
-    {
-        "0",
-        "1",
-        "2",
-        "2.5",
-        "3",
-        "4",
-        "5",
-        "6",
-        "7",
-        "10",
-        "13",
-        "20"
-    };
+    public static final List<String> IN_TUNE_WIDTH_OPTIONS       = List.of ("0", "1", "2", "2.5", "3", "4", "5", "6", "7", "10", "13", "20");
 
     /** Options for the MPE slide height options. */
-    public static final String [] SLIDE_HEIGHT_OPTIONS        =
-    {
-        "10",
-        "11",
-        "12",
-        "13",
-        "14",
-        "15",
-        "16"
-    };
+    public static final List<String> SLIDE_HEIGHT_OPTIONS        = List.of ("10", "11", "12", "13", "14", "15", "16");
 
     /** Options for footswitch or CV out setting. */
-    public static final String [] FOOT_CV_OPTIONS             =
-    {
-        "Footswitch",
-        "CV Out"
-    };
+    public static final List<String> FOOT_CV_OPTIONS             = List.of ("Footswitch", "CV Out");
 
     /** Options for pre-amp type setting. */
-    public static final String [] PREAMP_TYPE_OPTIONS         =
-    {
-        "Line",
-        "Instrument",
-        "High"
-    };
+    public static final List<String> PREAMP_TYPE_OPTIONS         = List.of ("Line", "Instrument", "High");
 
     /** Options for pre-amp gain setting. */
-    public static final String [] PREAMP_GAIN_OPTIONS         =
-    {
-        "0dB",
-        "1dB",
-        "2dB",
-        "3dB",
-        "4dB",
-        "5dB",
-        "6dB",
-        "7dB",
-        "8dB",
-        "9dB",
-        "10dB",
-        "11dB",
-        "12dB",
-        "13dB",
-        "14dB",
-        "15dB",
-        "16dB",
-        "17dB",
-        "18dB",
-        "19dB",
-        "20dB"
-    };
+    public static final List<String> PREAMP_GAIN_OPTIONS         = List.of ("0dB", "1dB", "2dB", "3dB", "4dB", "5dB", "6dB", "7dB", "8dB", "9dB", "10dB", "11dB", "12dB", "13dB", "14dB", "15dB", "16dB", "17dB", "18dB", "19dB", "20dB");
 
     /** Options for output configuration setting. */
-    public static final String [] OUTPUT_CONFIGURATION        =
+    private static final String []   OUTPUT_CONFIGURATION        =
     {
         "Headphones 1/2 - Speaker 1/2",
         "Headphones 3/4 - Speaker 1/2",
         "Headphones 1/2 - Speaker 3/4"
     };
     /** Options for output configuration setting - short. */
-    public static final String [] OUTPUT_CONFIGURATION_SHORT  =
-    {
-        "H1/2-S1/2",
-        "H3/4-S1/2",
-        "H1/2-S3/4"
-    };
+    public static final List<String> OUTPUT_CONFIGURATION_SHORT  = List.of ("H1/2-S1/2", "H3/4-S1/2", "H1/2-S3/4");
 
-    private LockState             lockState                   = LockState.OFF;
-    private boolean               isScenesClipView;
+    private LockState                lockState                   = LockState.OFF;
+    private boolean                  isScenesClipView;
 
     /** What does the ribbon send? **/
-    private int                   ribbonMode                  = RIBBON_MODE_PITCH;
-    private int                   ribbonModeCCVal             = 1;
-    private int                   ribbonModeNoteRepeat        = NOTE_REPEAT_PERIOD;
+    private int                      ribbonMode                  = RIBBON_MODE_PITCH;
+    private int                      ribbonModeCCVal             = 1;
+    private int                      ribbonModeNoteRepeat        = NOTE_REPEAT_PERIOD;
 
-    private boolean               stopAutomationOnKnobRelease = false;
-    private Modes                 debugMode                   = Modes.TRACK;
-    private Modes                 layerMode                   = null;
+    private boolean                  stopAutomationOnKnobRelease = false;
+    private Modes                    debugMode                   = Modes.TRACK;
+    private Modes                    layerMode                   = null;
 
     // Only Push 1
-    private int                   velocityCurvePush1          = 1;
-    private int                   padThresholdPush1           = 20;
+    private int                      velocityCurvePush1          = 1;
+    private int                      padThresholdPush1           = 20;
 
     // Only Push 2
-    private int                   displayBrightness           = 255;
-    private int                   ledBrightness               = 127;
-    private int                   padSensitivityPush2         = 5;
-    private int                   padGainPush2                = 5;
-    private int                   padDynamicsPush2            = 5;
-    private ColorEx               colorBackground             = DEFAULT_COLOR_BACKGROUND;
-    private ColorEx               colorBorder                 = DEFAULT_COLOR_BORDER;
-    private ColorEx               colorText                   = DEFAULT_COLOR_TEXT;
-    private ColorEx               colorFader                  = DEFAULT_COLOR_FADER;
-    private ColorEx               colorVU                     = DEFAULT_COLOR_VU;
-    private ColorEx               colorEdit                   = DEFAULT_COLOR_EDIT;
-    private ColorEx               colorRecord                 = DEFAULT_COLOR_RECORD;
-    private ColorEx               colorSolo                   = DEFAULT_COLOR_SOLO;
-    private ColorEx               colorMute                   = DEFAULT_COLOR_MUTE;
-    private ColorEx               colorBackgroundDarker       = DEFAULT_COLOR_BACKGROUND_DARKER;
-    private ColorEx               colorBackgroundLighter      = DEFAULT_COLOR_BACKGROUND_LIGHTER;
+    private int                      displayBrightness           = 255;
+    private int                      ledBrightness               = 127;
+    private int                      padSensitivityPush2         = 5;
+    private int                      padGainPush2                = 5;
+    private int                      padDynamicsPush2            = 5;
+    private ColorEx                  colorBackground             = DEFAULT_COLOR_BACKGROUND;
+    private ColorEx                  colorBorder                 = DEFAULT_COLOR_BORDER;
+    private ColorEx                  colorText                   = DEFAULT_COLOR_TEXT;
+    private ColorEx                  colorFader                  = DEFAULT_COLOR_FADER;
+    private ColorEx                  colorVU                     = DEFAULT_COLOR_VU;
+    private ColorEx                  colorEdit                   = DEFAULT_COLOR_EDIT;
+    private ColorEx                  colorRecord                 = DEFAULT_COLOR_RECORD;
+    private ColorEx                  colorSolo                   = DEFAULT_COLOR_SOLO;
+    private ColorEx                  colorMute                   = DEFAULT_COLOR_MUTE;
+    private ColorEx                  colorBackgroundDarker       = DEFAULT_COLOR_BACKGROUND_DARKER;
+    private ColorEx                  colorBackgroundLighter      = DEFAULT_COLOR_BACKGROUND_LIGHTER;
 
     // Only Push 3
-    private boolean               perPadPitchbend             = true;
-    private int                   inTuneLocation;
-    private int                   inTuneWidth;
-    private int                   slideHeight;
-    private int                   pedal1;
-    private int                   pedal2;
-    private int                   preamp1Type;
-    private int                   preamp2Type;
-    private int                   preamp1Gain;
-    private int                   preamp2Gain;
-    private int                   audioOutputs;
+    private boolean                  perPadPitchbend             = true;
+    private int                      inTuneLocation;
+    private int                      inTuneWidth;
+    private int                      slideHeight;
+    private int                      pedal1;
+    private int                      pedal2;
+    private int                      preamp1Type;
+    private int                      preamp2Type;
+    private int                      preamp1Gain;
+    private int                      preamp2Gain;
+    private int                      audioOutputs;
 
-    private int                   padCurveThresholdPush3      = 7;
-    private int                   padCurveDrivePush3          = 4;
-    private int                   padCurveCompandPush3        = -26;
-    private int                   padCurveRangePush3          = 35;
+    private int                      padCurveThresholdPush3      = 7;
+    private int                      padCurveDrivePush3          = 4;
+    private int                      padCurveCompandPush3        = -26;
+    private int                      padCurveRangePush3          = 35;
 
-    private final PushVersion     pushVersion;
+    private final PushVersion        pushVersion;
 
-    private IIntegerSetting       displayBrightnessSetting;
-    private IIntegerSetting       ledBrightnessSetting;
-    private IEnumSetting          ribbonModeSetting;
-    private IIntegerSetting       ribbonModeCCSetting;
-    private IEnumSetting          ribbonModeNoteRepeatSetting;
+    private IIntegerSetting          displayBrightnessSetting;
+    private IIntegerSetting          ledBrightnessSetting;
+    private IEnumSetting             ribbonModeSetting;
+    private IIntegerSetting          ribbonModeCCSetting;
+    private IEnumSetting             ribbonModeNoteRepeatSetting;
 
     // Push 1
-    private IEnumSetting          velocityCurveSetting;
-    private IEnumSetting          padThresholdSetting;
+    private IEnumSetting             velocityCurveSetting;
+    private IEnumSetting             padThresholdSetting;
     // Push 2
-    private IIntegerSetting       padSensitivitySetting;
-    private IIntegerSetting       padGainSetting;
-    private IIntegerSetting       padDynamicsSetting;
+    private IIntegerSetting          padSensitivitySetting;
+    private IIntegerSetting          padGainSetting;
+    private IIntegerSetting          padDynamicsSetting;
     // Push 3
-    private IIntegerSetting       padCurveThresholdSetting;
-    private IIntegerSetting       padCurveDriveSetting;
-    private IIntegerSetting       padCurveCompandSetting;
-    private IIntegerSetting       padCurveRangeSetting;
+    private IIntegerSetting          padCurveThresholdSetting;
+    private IIntegerSetting          padCurveDriveSetting;
+    private IIntegerSetting          padCurveCompandSetting;
+    private IIntegerSetting          padCurveRangeSetting;
 
-    private IEnumSetting          debugModeSetting;
-    private IColorSetting         colorBackgroundSetting;
-    private IColorSetting         colorBackgroundDarkerSetting;
-    private IColorSetting         colorBackgroundLighterSetting;
-    private IColorSetting         colorBorderSetting;
-    private IColorSetting         colorTextSetting;
-    private IColorSetting         colorFaderSetting;
-    private IColorSetting         colorVUSetting;
-    private IColorSetting         colorEditSetting;
-    private IColorSetting         colorRecordSetting;
-    private IColorSetting         colorSoloSetting;
-    private IColorSetting         colorMuteSetting;
-    private IEnumSetting          sessionViewSetting;
-    private IEnumSetting          perPadPitchbendSetting;
-    private IEnumSetting          inTuneLocationSetting;
-    private IEnumSetting          inTuneWidthSetting;
-    private IEnumSetting          slideHeightSetting;
-    private IEnumSetting          pedal1Setting;
-    private IEnumSetting          pedal2Setting;
-    private IEnumSetting          preamp1Setting;
-    private IEnumSetting          preamp2Setting;
-    private IEnumSetting          preamp1GainSetting;
-    private IEnumSetting          preamp2GainSetting;
-    private IEnumSetting          audioOutputSetting;
+    private IEnumSetting             debugModeSetting;
+    private IColorSetting            colorBackgroundSetting;
+    private IColorSetting            colorBackgroundDarkerSetting;
+    private IColorSetting            colorBackgroundLighterSetting;
+    private IColorSetting            colorBorderSetting;
+    private IColorSetting            colorTextSetting;
+    private IColorSetting            colorFaderSetting;
+    private IColorSetting            colorVUSetting;
+    private IColorSetting            colorEditSetting;
+    private IColorSetting            colorRecordSetting;
+    private IColorSetting            colorSoloSetting;
+    private IColorSetting            colorMuteSetting;
+    private IEnumSetting             sessionViewSetting;
+    private IEnumSetting             perPadPitchbendSetting;
+    private IEnumSetting             inTuneLocationSetting;
+    private IEnumSetting             inTuneWidthSetting;
+    private IEnumSetting             slideHeightSetting;
+    private IEnumSetting             pedal1Setting;
+    private IEnumSetting             pedal2Setting;
+    private IEnumSetting             preamp1Setting;
+    private IEnumSetting             preamp2Setting;
+    private IEnumSetting             preamp1GainSetting;
+    private IEnumSetting             preamp2GainSetting;
+    private IEnumSetting             audioOutputSetting;
 
 
     /**
@@ -1357,8 +1293,8 @@ public class PushConfiguration extends AbstractConfiguration implements IGraphic
      */
     public void changeInTuneLocation (final int control)
     {
-        final int index = this.valueChanger.changeValue (control, this.inTuneLocation, -100, IN_TUNE_LOCATION_OPTIONS.length);
-        this.inTuneLocationSetting.set (IN_TUNE_LOCATION_OPTIONS[index]);
+        final int index = this.valueChanger.changeValue (control, this.inTuneLocation, -100, IN_TUNE_LOCATION_OPTIONS.size ());
+        this.inTuneLocationSetting.set (IN_TUNE_LOCATION_OPTIONS.get (index));
     }
 
 
@@ -1369,7 +1305,7 @@ public class PushConfiguration extends AbstractConfiguration implements IGraphic
      */
     public void setInTuneLocation (final int value)
     {
-        this.inTuneLocationSetting.set (IN_TUNE_LOCATION_OPTIONS[value == 0 ? 0 : 1]);
+        this.inTuneLocationSetting.set (IN_TUNE_LOCATION_OPTIONS.get (value == 0 ? 0 : 1));
     }
 
 
@@ -1391,8 +1327,8 @@ public class PushConfiguration extends AbstractConfiguration implements IGraphic
      */
     public void changeInTuneWidth (final int control)
     {
-        final int index = this.valueChanger.changeValue (control, this.inTuneWidth, -100, IN_TUNE_WIDTH_OPTIONS.length);
-        this.inTuneWidthSetting.set (IN_TUNE_WIDTH_OPTIONS[index]);
+        final int index = this.valueChanger.changeValue (control, this.inTuneWidth, -100, IN_TUNE_WIDTH_OPTIONS.size ());
+        this.inTuneWidthSetting.set (IN_TUNE_WIDTH_OPTIONS.get (index));
     }
 
 
@@ -1403,7 +1339,7 @@ public class PushConfiguration extends AbstractConfiguration implements IGraphic
      */
     public void setInTuneWidth (final int value)
     {
-        this.inTuneWidthSetting.set (IN_TUNE_WIDTH_OPTIONS[Math.clamp (value, 0, IN_TUNE_WIDTH_OPTIONS.length - 1)]);
+        this.inTuneWidthSetting.set (IN_TUNE_WIDTH_OPTIONS.get (Math.clamp (value, 0, IN_TUNE_WIDTH_OPTIONS.size () - 1)));
     }
 
 
@@ -1425,8 +1361,8 @@ public class PushConfiguration extends AbstractConfiguration implements IGraphic
      */
     public void changeSlideHeight (final int control)
     {
-        final int index = this.valueChanger.changeValue (control, this.slideHeight, -100, SLIDE_HEIGHT_OPTIONS.length);
-        this.slideHeightSetting.set (SLIDE_HEIGHT_OPTIONS[index]);
+        final int index = this.valueChanger.changeValue (control, this.slideHeight, -100, SLIDE_HEIGHT_OPTIONS.size ());
+        this.slideHeightSetting.set (SLIDE_HEIGHT_OPTIONS.get (index));
     }
 
 
@@ -1437,7 +1373,7 @@ public class PushConfiguration extends AbstractConfiguration implements IGraphic
      */
     public void setSlideHeight (final int value)
     {
-        this.slideHeightSetting.set (SLIDE_HEIGHT_OPTIONS[Math.clamp (value, 0, SLIDE_HEIGHT_OPTIONS.length - 1)]);
+        this.slideHeightSetting.set (SLIDE_HEIGHT_OPTIONS.get (Math.clamp (value, 0, SLIDE_HEIGHT_OPTIONS.size () - 1)));
     }
 
 
@@ -1459,7 +1395,7 @@ public class PushConfiguration extends AbstractConfiguration implements IGraphic
      */
     public void setPedal1 (final int pedal)
     {
-        this.pedal1Setting.set (FOOT_CV_OPTIONS[pedal]);
+        this.pedal1Setting.set (FOOT_CV_OPTIONS.get (pedal));
     }
 
 
@@ -1470,7 +1406,7 @@ public class PushConfiguration extends AbstractConfiguration implements IGraphic
      */
     public void changePedal1 (final int control)
     {
-        this.pedal1Setting.set (FOOT_CV_OPTIONS[this.valueChanger.isIncrease (control) ? 1 : 0]);
+        this.pedal1Setting.set (FOOT_CV_OPTIONS.get (this.valueChanger.isIncrease (control) ? 1 : 0));
     }
 
 
@@ -1492,7 +1428,7 @@ public class PushConfiguration extends AbstractConfiguration implements IGraphic
      */
     public void setPedal2 (final int pedal)
     {
-        this.pedal1Setting.set (FOOT_CV_OPTIONS[pedal]);
+        this.pedal2Setting.set (FOOT_CV_OPTIONS.get (pedal));
     }
 
 
@@ -1503,7 +1439,7 @@ public class PushConfiguration extends AbstractConfiguration implements IGraphic
      */
     public void changePedal2 (final int control)
     {
-        this.pedal2Setting.set (FOOT_CV_OPTIONS[this.valueChanger.isIncrease (control) ? 1 : 0]);
+        this.pedal2Setting.set (FOOT_CV_OPTIONS.get (this.valueChanger.isIncrease (control) ? 1 : 0));
     }
 
 
@@ -1525,7 +1461,7 @@ public class PushConfiguration extends AbstractConfiguration implements IGraphic
      */
     public void setPreamp1Type (final int preampType)
     {
-        this.preamp1Setting.set (PREAMP_TYPE_OPTIONS[Math.clamp (preampType, 0, PREAMP_TYPE_OPTIONS.length - 1)]);
+        this.preamp1Setting.set (PREAMP_TYPE_OPTIONS.get (Math.clamp (preampType, 0, PREAMP_TYPE_OPTIONS.size () - 1)));
     }
 
 
@@ -1536,8 +1472,8 @@ public class PushConfiguration extends AbstractConfiguration implements IGraphic
      */
     public void changePreamp1Type (final int control)
     {
-        final int index = this.valueChanger.changeValue (control, this.preamp1Type, -100, PREAMP_TYPE_OPTIONS.length);
-        this.preamp1Setting.set (PREAMP_TYPE_OPTIONS[index]);
+        final int index = this.valueChanger.changeValue (control, this.preamp1Type, -100, PREAMP_TYPE_OPTIONS.size ());
+        this.preamp1Setting.set (PREAMP_TYPE_OPTIONS.get (index));
     }
 
 
@@ -1559,7 +1495,7 @@ public class PushConfiguration extends AbstractConfiguration implements IGraphic
      */
     public void setPreamp2Type (final int preampType)
     {
-        this.preamp2Setting.set (PREAMP_TYPE_OPTIONS[Math.clamp (preampType, 0, PREAMP_TYPE_OPTIONS.length - 1)]);
+        this.preamp2Setting.set (PREAMP_TYPE_OPTIONS.get (Math.clamp (preampType, 0, PREAMP_TYPE_OPTIONS.size () - 1)));
     }
 
 
@@ -1570,8 +1506,8 @@ public class PushConfiguration extends AbstractConfiguration implements IGraphic
      */
     public void changePreamp2Type (final int control)
     {
-        final int index = this.valueChanger.changeValue (control, this.preamp2Type, -100, PREAMP_TYPE_OPTIONS.length);
-        this.preamp2Setting.set (PREAMP_TYPE_OPTIONS[index]);
+        final int index = this.valueChanger.changeValue (control, this.preamp2Type, -100, PREAMP_TYPE_OPTIONS.size ());
+        this.preamp2Setting.set (PREAMP_TYPE_OPTIONS.get (index));
     }
 
 
@@ -1593,7 +1529,7 @@ public class PushConfiguration extends AbstractConfiguration implements IGraphic
      */
     public void setPreamp1Gain (final int preampGain)
     {
-        this.preamp1GainSetting.set (PREAMP_GAIN_OPTIONS[Math.clamp (preampGain, 0, PREAMP_GAIN_OPTIONS.length - 1)]);
+        this.preamp1GainSetting.set (PREAMP_GAIN_OPTIONS.get (Math.clamp (preampGain, 0, PREAMP_GAIN_OPTIONS.size () - 1)));
     }
 
 
@@ -1604,8 +1540,8 @@ public class PushConfiguration extends AbstractConfiguration implements IGraphic
      */
     public void changePreamp1Gain (final int control)
     {
-        final int index = this.valueChanger.changeValue (control, this.preamp1Gain, -100, PREAMP_GAIN_OPTIONS.length);
-        this.preamp1GainSetting.set (PREAMP_GAIN_OPTIONS[index]);
+        final int index = this.valueChanger.changeValue (control, this.preamp1Gain, -100, PREAMP_GAIN_OPTIONS.size ());
+        this.preamp1GainSetting.set (PREAMP_GAIN_OPTIONS.get (index));
     }
 
 
@@ -1627,7 +1563,7 @@ public class PushConfiguration extends AbstractConfiguration implements IGraphic
      */
     public void setPreamp2Gain (final int preampGain)
     {
-        this.preamp2GainSetting.set (PREAMP_GAIN_OPTIONS[Math.clamp (preampGain, 0, PREAMP_GAIN_OPTIONS.length - 1)]);
+        this.preamp2GainSetting.set (PREAMP_GAIN_OPTIONS.get (Math.clamp (preampGain, 0, PREAMP_GAIN_OPTIONS.size () - 1)));
     }
 
 
@@ -1638,8 +1574,8 @@ public class PushConfiguration extends AbstractConfiguration implements IGraphic
      */
     public void changePreamp2Gain (final int control)
     {
-        final int index = this.valueChanger.changeValue (control, this.preamp2Gain, -100, PREAMP_GAIN_OPTIONS.length);
-        this.preamp2GainSetting.set (PREAMP_GAIN_OPTIONS[index]);
+        final int index = this.valueChanger.changeValue (control, this.preamp2Gain, -100, PREAMP_GAIN_OPTIONS.size ());
+        this.preamp2GainSetting.set (PREAMP_GAIN_OPTIONS.get (index));
     }
 
 
@@ -1883,19 +1819,19 @@ public class PushConfiguration extends AbstractConfiguration implements IGraphic
             this.notifyObservers (PER_PAD_PITCHBEND);
         });
 
-        this.inTuneLocationSetting = settingsUI.getEnumSetting ("In Tune Location", CATEGORY_PADS, IN_TUNE_LOCATION_OPTIONS, IN_TUNE_LOCATION_OPTIONS[1]);
+        this.inTuneLocationSetting = settingsUI.getEnumSetting ("In Tune Location", CATEGORY_PADS, IN_TUNE_LOCATION_OPTIONS, IN_TUNE_LOCATION_OPTIONS.get (1));
         this.inTuneLocationSetting.addValueObserver (value -> {
             this.inTuneLocation = lookupIndex (IN_TUNE_LOCATION_OPTIONS, value);
             this.notifyObservers (IN_TUNE_LOCATION);
         });
 
-        this.inTuneWidthSetting = settingsUI.getEnumSetting ("In Tune Width (mm)", CATEGORY_PADS, IN_TUNE_WIDTH_OPTIONS, IN_TUNE_WIDTH_OPTIONS[9]);
+        this.inTuneWidthSetting = settingsUI.getEnumSetting ("In Tune Width (mm)", CATEGORY_PADS, IN_TUNE_WIDTH_OPTIONS, IN_TUNE_WIDTH_OPTIONS.get (9));
         this.inTuneWidthSetting.addValueObserver (value -> {
             this.inTuneWidth = lookupIndex (IN_TUNE_WIDTH_OPTIONS, value);
             this.notifyObservers (IN_TUNE_WIDTH);
         });
 
-        this.slideHeightSetting = settingsUI.getEnumSetting ("Slide Height (mm)", CATEGORY_PADS, SLIDE_HEIGHT_OPTIONS, SLIDE_HEIGHT_OPTIONS[3]);
+        this.slideHeightSetting = settingsUI.getEnumSetting ("Slide Height (mm)", CATEGORY_PADS, SLIDE_HEIGHT_OPTIONS, SLIDE_HEIGHT_OPTIONS.get (3));
         this.slideHeightSetting.addValueObserver (value -> {
             this.slideHeight = lookupIndex (SLIDE_HEIGHT_OPTIONS, value);
             this.notifyObservers (IN_TUNE_SLIDE_HEIGHT);
@@ -1910,37 +1846,37 @@ public class PushConfiguration extends AbstractConfiguration implements IGraphic
      */
     private void activatePush3AudioSettings (final ISettingsUI settingsUI)
     {
-        this.pedal1Setting = settingsUI.getEnumSetting ("Pedal & CV 1", CATEGORY_AUDIO, FOOT_CV_OPTIONS, FOOT_CV_OPTIONS[0]);
+        this.pedal1Setting = settingsUI.getEnumSetting ("Pedal & CV 1", CATEGORY_AUDIO, FOOT_CV_OPTIONS, FOOT_CV_OPTIONS.get (0));
         this.pedal1Setting.addValueObserver (value -> {
             this.pedal1 = lookupIndex (FOOT_CV_OPTIONS, value);
             this.notifyObservers (PEDAL_1);
         });
 
-        this.pedal2Setting = settingsUI.getEnumSetting ("Pedal & CV 2", CATEGORY_AUDIO, FOOT_CV_OPTIONS, FOOT_CV_OPTIONS[0]);
+        this.pedal2Setting = settingsUI.getEnumSetting ("Pedal & CV 2", CATEGORY_AUDIO, FOOT_CV_OPTIONS, FOOT_CV_OPTIONS.get (0));
         this.pedal2Setting.addValueObserver (value -> {
             this.pedal2 = lookupIndex (FOOT_CV_OPTIONS, value);
             this.notifyObservers (PEDAL_2);
         });
 
-        this.preamp1Setting = settingsUI.getEnumSetting ("Preamp 1", CATEGORY_AUDIO, PREAMP_TYPE_OPTIONS, PREAMP_TYPE_OPTIONS[0]);
+        this.preamp1Setting = settingsUI.getEnumSetting ("Preamp 1", CATEGORY_AUDIO, PREAMP_TYPE_OPTIONS, PREAMP_TYPE_OPTIONS.get (0));
         this.preamp1Setting.addValueObserver (value -> {
             this.preamp1Type = lookupIndex (PREAMP_TYPE_OPTIONS, value);
             this.notifyObservers (PREAMP_TYPE_1);
         });
 
-        this.preamp2Setting = settingsUI.getEnumSetting ("Preamp 2", CATEGORY_AUDIO, PREAMP_TYPE_OPTIONS, PREAMP_TYPE_OPTIONS[0]);
+        this.preamp2Setting = settingsUI.getEnumSetting ("Preamp 2", CATEGORY_AUDIO, PREAMP_TYPE_OPTIONS, PREAMP_TYPE_OPTIONS.get (0));
         this.preamp2Setting.addValueObserver (value -> {
             this.preamp2Type = lookupIndex (PREAMP_TYPE_OPTIONS, value);
             this.notifyObservers (PREAMP_TYPE_2);
         });
 
-        this.preamp1GainSetting = settingsUI.getEnumSetting ("Gain 1", CATEGORY_AUDIO, PREAMP_GAIN_OPTIONS, PREAMP_GAIN_OPTIONS[0]);
+        this.preamp1GainSetting = settingsUI.getEnumSetting ("Gain 1", CATEGORY_AUDIO, PREAMP_GAIN_OPTIONS, PREAMP_GAIN_OPTIONS.get (0));
         this.preamp1GainSetting.addValueObserver (value -> {
             this.preamp1Gain = lookupIndex (PREAMP_GAIN_OPTIONS, value);
             this.notifyObservers (PREAMP_GAIN_1);
         });
 
-        this.preamp2GainSetting = settingsUI.getEnumSetting ("Gain 2", CATEGORY_AUDIO, PREAMP_GAIN_OPTIONS, PREAMP_GAIN_OPTIONS[0]);
+        this.preamp2GainSetting = settingsUI.getEnumSetting ("Gain 2", CATEGORY_AUDIO, PREAMP_GAIN_OPTIONS, PREAMP_GAIN_OPTIONS.get (0));
         this.preamp2GainSetting.addValueObserver (value -> {
             this.preamp2Gain = lookupIndex (PREAMP_GAIN_OPTIONS, value);
             this.notifyObservers (PREAMP_GAIN_2);

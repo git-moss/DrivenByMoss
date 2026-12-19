@@ -123,9 +123,9 @@ public class MPEConfigurationMode extends AbstractConfigurationMode
         else
             display.addOptionElement ("", this.menu[2], true, "", "", false, true);
         display.addParameterElement (this.menu[3], false, "", (ChannelType) null, null, false, "Per-Pad PB", isPerPadPitchbendEnabled ? 1023 : 0, isPerPadPitchbendEnabled ? "On" : "Off", this.isKnobTouched (3), -1);
-        display.addParameterElement (" ", false, "", (ChannelType) null, null, false, "Location", inTuneLocation == 0 ? 0 : 1023, PushConfiguration.IN_TUNE_LOCATION_OPTIONS[inTuneLocation], this.isKnobTouched (4), -1);
-        display.addParameterElement (" ", false, "", (ChannelType) null, null, false, "Width (mm)", inTuneWidth * 1023 / (PushConfiguration.IN_TUNE_WIDTH_OPTIONS.length - 1), PushConfiguration.IN_TUNE_WIDTH_OPTIONS[inTuneWidth], this.isKnobTouched (5), -1);
-        display.addParameterElement (" ", false, "", (ChannelType) null, null, false, "Height (mm)", slideHeight * 1023 / (PushConfiguration.SLIDE_HEIGHT_OPTIONS.length - 1), PushConfiguration.SLIDE_HEIGHT_OPTIONS[slideHeight], this.isKnobTouched (6), -1);
+        display.addParameterElement (" ", false, "", (ChannelType) null, null, false, "Location", inTuneLocation == 0 ? 0 : 1023, PushConfiguration.IN_TUNE_LOCATION_OPTIONS.get (inTuneLocation), this.isKnobTouched (4), -1);
+        display.addParameterElement (" ", false, "", (ChannelType) null, null, false, "Width (mm)", inTuneWidth * 1023 / (PushConfiguration.IN_TUNE_WIDTH_OPTIONS.size () - 1), PushConfiguration.IN_TUNE_WIDTH_OPTIONS.get (inTuneWidth), this.isKnobTouched (5), -1);
+        display.addParameterElement (" ", false, "", (ChannelType) null, null, false, "Height (mm)", slideHeight * 1023 / (PushConfiguration.SLIDE_HEIGHT_OPTIONS.size () - 1), PushConfiguration.SLIDE_HEIGHT_OPTIONS.get (slideHeight), this.isKnobTouched (6), -1);
         display.addOptionElement ("", " ", false, "", "", false, true);
     }
 }

@@ -145,7 +145,7 @@ public abstract class AbstractDrumXoXView<S extends IControlSurface<C>, C extend
     protected void drawPages (final INoteClip clip, final boolean isActive)
     {
         // Clips area
-        final AbstractSessionView<?, ?> view = this.getSessionView ();
+        final AbstractSessionView<?, ?> view = AbstractSessionView.class.cast (this.surface.getViewManager ().get (this.getSessionViewID ()));
         final IPadGrid padGrid = this.surface.getPadGrid ();
         final boolean isRecArmed = this.model.getCursorTrack ().isRecArm ();
         for (int x = 0; x < this.slotBank.getPageSize (); x++)
@@ -158,13 +158,13 @@ public abstract class AbstractDrumXoXView<S extends IControlSurface<C>, C extend
 
 
     /**
-     * Get the session view which is used to draw the clip pads.
+     * Get the ID of the session view which is used to draw the clip pads.
      *
-     * @return The session view
+     * @return The ID of the session view
      */
-    protected AbstractSessionView<?, ?> getSessionView ()
+    protected Views getSessionViewID ()
     {
-        return AbstractSessionView.class.cast (this.surface.getViewManager ().get (Views.SESSION));
+        return Views.SESSION;
     }
 
 

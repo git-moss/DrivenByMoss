@@ -30,7 +30,7 @@ public class ViewMultiSelectCommand<S extends IControlSurface<C>, C extends Conf
     protected final List<Views> viewIds = new ArrayList<> ();
     private final boolean       displayName;
     private final ButtonEvent   triggerEvent;
-    private boolean             storePreferred;
+    private final boolean       storePreferred;
 
 
     /**

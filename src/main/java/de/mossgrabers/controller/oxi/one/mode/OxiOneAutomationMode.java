@@ -29,7 +29,7 @@ import de.mossgrabers.framework.parameterprovider.special.FourKnobProvider;
  */
 public class OxiOneAutomationMode extends AbstractParameterMode<OxiOneControlSurface, OxiOneConfiguration, IItem>
 {
-    private static final String [] MENU              =
+    private static final String [] MENU               =
     {
         "Mode",
         "",
@@ -37,7 +37,7 @@ public class OxiOneAutomationMode extends AbstractParameterMode<OxiOneControlSur
         ""
     };
 
-    private static final String [] SHIFTED_MENU      =
+    private static final String [] SHIFTED_MENU       =
     {
         "",
         "",
@@ -47,8 +47,9 @@ public class OxiOneAutomationMode extends AbstractParameterMode<OxiOneControlSur
 
     // This parameter is not necessary but we keep it in case there will be more parameters in this
     // mode...
-    private final int              selectedParameter = 0;
-    private final IParameter []    parameters        = new IParameter [4];
+    private static final int       SELECTED_PARAMETER = 0;
+
+    private final IParameter []    parameters         = new IParameter [4];
     private final ITransport       transport;
 
 
@@ -78,9 +79,9 @@ public class OxiOneAutomationMode extends AbstractParameterMode<OxiOneControlSur
     public void updateDisplay ()
     {
         final IGraphicDisplay display = this.surface.getGraphicsDisplay ();
-        final String desc = this.parameters[this.selectedParameter].getName ();
-        final String label = this.parameters[this.selectedParameter].getDisplayedValue ();
-        final int value = this.selectedParameter > 0 && this.selectedParameter < 3 ? this.parameters[this.selectedParameter].getValue () : 0;
+        final String desc = this.parameters[SELECTED_PARAMETER].getName ();
+        final String label = this.parameters[SELECTED_PARAMETER].getDisplayedValue ();
+        final int value = this.parameters[SELECTED_PARAMETER].getValue ();
         display.addElement (new TitleValueMenuComponent (desc, label, this.surface.isShiftPressed () ? SHIFTED_MENU : MENU, value, -1, -1, false));
         display.send ();
     }

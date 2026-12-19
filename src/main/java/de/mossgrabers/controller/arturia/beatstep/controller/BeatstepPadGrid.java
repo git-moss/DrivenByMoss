@@ -67,10 +67,11 @@ public class BeatstepPadGrid extends PadGridImpl
         synchronized (this.sysexLock)
         {
             this.output.sendSysex (data);
-            // Brute force to slow down sending of sysex a bit...
+            // Brute force to slow down sending of sysex a bit. Needs to keep the lock while
+            // sleeping, otherwise (e.g. with wait) other threads could send without the delay
             try
             {
-                Thread.sleep (1);
+                Thread.sleep (1); // NOSONAR
             }
             catch (final InterruptedException ex)
             {

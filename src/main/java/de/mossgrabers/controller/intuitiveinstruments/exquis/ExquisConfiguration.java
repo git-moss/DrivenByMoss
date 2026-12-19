@@ -21,23 +21,7 @@ import de.mossgrabers.framework.daw.midi.ArpeggiatorMode;
 public class ExquisConfiguration extends AbstractConfiguration
 {
     /** The scales available on the Exquis. */
-    public static final String [] EXQUISE_SCALES =
-    {
-        "Major",
-        "Natural Minor",
-        "Melodic Minor",
-        "Harmonic Minor",
-        "Dorian",
-        "Phrygian",
-        "Lydian",
-        "Mixolydian",
-        "Locrian",
-        "Phrygian dominant",
-        "Major Pentatonic",
-        "Minor Pentatonic",
-        "Whole Tone",
-        "Chromatic"
-    };
+    public static final List<String> EXQUISE_SCALES = List.of ("Major", "Natural Minor", "Melodic Minor", "Harmonic Minor", "Dorian", "Phrygian", "Lydian", "Mixolydian", "Locrian", "Phrygian dominant", "Major Pentatonic", "Minor Pentatonic", "Whole Tone", "Chromatic");
 
 
     /**
@@ -61,7 +45,7 @@ public class ExquisConfiguration extends AbstractConfiguration
         // Document settings
 
         this.activateMPEBendRange (documentSettings, CATEGORY_PADS);
-        this.activateScaleSetting (documentSettings, EXQUISE_SCALES, EXQUISE_SCALES[0]);
+        this.activateScaleSetting (documentSettings, EXQUISE_SCALES.toArray (new String [EXQUISE_SCALES.size ()]), EXQUISE_SCALES.get (0));
         this.activateScaleBaseSetting (documentSettings);
         this.activateNoteRepeatSetting (documentSettings);
 

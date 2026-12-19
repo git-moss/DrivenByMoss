@@ -680,7 +680,7 @@ public class MaschineControllerSetup extends AbstractControllerSetup<MaschineCon
             if (mode != null && event != ButtonEvent.LONG)
                 mode.onKnobTouch (8, event == ButtonEvent.DOWN);
         }, surface.getMidiInput (), BindType.CC, 0, MaschineControlSurface.ENCODER_TOUCH);
-        knob.addHasChangedObserver (Void -> {
+        knob.addHasChangedObserver (unused -> {
             this.shiftView.setWasUsed ();
             surface.setStopConsumed ();
         });
@@ -697,7 +697,7 @@ public class MaschineControllerSetup extends AbstractControllerSetup<MaschineCon
                         mode.onKnobTouch (index, event == ButtonEvent.DOWN);
                 }, surface.getMidiInput (), BindType.CC, 0, MaschineControlSurface.MODE_KNOB_TOUCH_1 + i);
                 modeKnob.setIndexInGroup (i);
-                modeKnob.addHasChangedObserver (Void -> {
+                modeKnob.addHasChangedObserver (unused -> {
                     this.shiftView.setWasUsed ();
                     surface.setStopConsumed ();
                 });

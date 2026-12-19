@@ -1070,7 +1070,7 @@ public class PushControlSurface extends AbstractControlSurface<PushConfiguration
     public void sendPreamp1Gain ()
     {
         // The gain in steps of two (1dB = 2) in the range of 0x00 (20dB) to 0x28 (no gain)
-        final int preampGain = (PushConfiguration.PREAMP_GAIN_OPTIONS.length - 1 - this.configuration.getPreamp1Gain ()) * 2;
+        final int preampGain = (PushConfiguration.PREAMP_GAIN_OPTIONS.size () - 1 - this.configuration.getPreamp1Gain ()) * 2;
         this.sendSysex ("37 02 " + StringUtils.toHexStr (preampGain) + SYSEX_ZERO_PADDING);
     }
 
@@ -1081,7 +1081,7 @@ public class PushControlSurface extends AbstractControlSurface<PushConfiguration
     public void sendPreamp2Gain ()
     {
         // The gain in steps of two (1dB = 2) in the range of 0x00 (20dB) to 0x28 (no gain)
-        final int preampGain = (PushConfiguration.PREAMP_GAIN_OPTIONS.length - 1 - this.configuration.getPreamp2Gain ()) * 2;
+        final int preampGain = (PushConfiguration.PREAMP_GAIN_OPTIONS.size () - 1 - this.configuration.getPreamp2Gain ()) * 2;
         this.sendSysex ("37 03 " + StringUtils.toHexStr (preampGain) + SYSEX_ZERO_PADDING);
     }
 

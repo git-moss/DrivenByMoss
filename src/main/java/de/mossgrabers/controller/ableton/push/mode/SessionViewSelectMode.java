@@ -121,7 +121,7 @@ public class SessionViewSelectMode extends BaseMode<IItem>
         display.setCell (2, 6, "shows:");
         display.setCell (3, 5, " " + (modeManager.isActiveIgnoreTemporary (Modes.SESSION) ? Push1Display.SELECT_ARROW : "") + "Clips");
         display.setCell (3, 6, (modeManager.isActiveIgnoreTemporary (Modes.MARKERS) ? Push1Display.SELECT_ARROW : "") + "Markers");
-        display.setCell (3, 7, (!modeManager.isActiveIgnoreTemporary (Modes.SESSION, Modes.MARKERS) ? Push1Display.SELECT_ARROW : "") + "Off");
+        display.setCell (3, 7, (modeManager.isActiveIgnoreTemporary (Modes.SESSION, Modes.MARKERS) ? "" : Push1Display.SELECT_ARROW) + "Off");
     }
 
 

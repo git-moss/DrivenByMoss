@@ -121,13 +121,13 @@ public class AudioConfigurationMode extends AbstractConfigurationMode
         final int preampGain2 = config.getPreamp2Gain ();
         final int outputs = config.getAudioOutputs ();
 
-        display.addParameterElement (this.menu[0], false, "", (ChannelType) null, null, false, "Pedal&CV 1", useCV1 > 0 ? 1023 : 0, PushConfiguration.FOOT_CV_OPTIONS[useCV1], this.isKnobTouched (0), -1);
-        display.addParameterElement (this.menu[1], false, "", (ChannelType) null, null, false, "Pedal&CV 2", useCV2 > 0 ? 1023 : 0, PushConfiguration.FOOT_CV_OPTIONS[useCV2], this.isKnobTouched (1), -1);
+        display.addParameterElement (this.menu[0], false, "", (ChannelType) null, null, false, "Pedal&CV 1", useCV1 > 0 ? 1023 : 0, PushConfiguration.FOOT_CV_OPTIONS.get (useCV1), this.isKnobTouched (0), -1);
+        display.addParameterElement (this.menu[1], false, "", (ChannelType) null, null, false, "Pedal&CV 2", useCV2 > 0 ? 1023 : 0, PushConfiguration.FOOT_CV_OPTIONS.get (useCV2), this.isKnobTouched (1), -1);
         display.addOptionElement ("   Preamp", this.menu[2], false, "", "", false, true);
-        display.addParameterElement (this.menu[3], true, "", (ChannelType) null, null, false, "P1: Type", preampType1 * 1023 / (PushConfiguration.PREAMP_TYPE_OPTIONS.length - 1), PushConfiguration.PREAMP_TYPE_OPTIONS[preampType1], this.isKnobTouched (3), -1);
-        display.addParameterElement (" ", false, "", (ChannelType) null, null, false, "P1: Gain", preampGain1 * 1023 / (PushConfiguration.PREAMP_GAIN_OPTIONS.length - 1), PushConfiguration.PREAMP_GAIN_OPTIONS[preampGain1], this.isKnobTouched (4), -1);
-        display.addParameterElement (" ", false, "", (ChannelType) null, null, false, "P2: Type", preampType2 * 1023 / (PushConfiguration.PREAMP_TYPE_OPTIONS.length - 1), PushConfiguration.PREAMP_TYPE_OPTIONS[preampType2], this.isKnobTouched (5), -1);
-        display.addParameterElement (" ", false, "", (ChannelType) null, null, false, "P2: Gain", preampGain2 * 1023 / (PushConfiguration.PREAMP_GAIN_OPTIONS.length - 1), PushConfiguration.PREAMP_GAIN_OPTIONS[preampGain2], this.isKnobTouched (6), -1);
-        display.addParameterElement (" ", false, "", (ChannelType) null, null, false, "Outputs", outputs * 1023 / (PushConfiguration.OUTPUT_CONFIGURATION_SHORT.length - 1), PushConfiguration.OUTPUT_CONFIGURATION_SHORT[outputs], this.isKnobTouched (7), -1);
+        display.addParameterElement (this.menu[3], true, "", (ChannelType) null, null, false, "P1: Type", preampType1 * 1023 / (PushConfiguration.PREAMP_TYPE_OPTIONS.size () - 1), PushConfiguration.PREAMP_TYPE_OPTIONS.get (preampType1), this.isKnobTouched (3), -1);
+        display.addParameterElement (" ", false, "", (ChannelType) null, null, false, "P1: Gain", preampGain1 * 1023 / (PushConfiguration.PREAMP_GAIN_OPTIONS.size () - 1), PushConfiguration.PREAMP_GAIN_OPTIONS.get (preampGain1), this.isKnobTouched (4), -1);
+        display.addParameterElement (" ", false, "", (ChannelType) null, null, false, "P2: Type", preampType2 * 1023 / (PushConfiguration.PREAMP_TYPE_OPTIONS.size () - 1), PushConfiguration.PREAMP_TYPE_OPTIONS.get (preampType2), this.isKnobTouched (5), -1);
+        display.addParameterElement (" ", false, "", (ChannelType) null, null, false, "P2: Gain", preampGain2 * 1023 / (PushConfiguration.PREAMP_GAIN_OPTIONS.size () - 1), PushConfiguration.PREAMP_GAIN_OPTIONS.get (preampGain2), this.isKnobTouched (6), -1);
+        display.addParameterElement (" ", false, "", (ChannelType) null, null, false, "Outputs", outputs * 1023 / (PushConfiguration.OUTPUT_CONFIGURATION_SHORT.size () - 1), PushConfiguration.OUTPUT_CONFIGURATION_SHORT.get (outputs), this.isKnobTouched (7), -1);
     }
 }

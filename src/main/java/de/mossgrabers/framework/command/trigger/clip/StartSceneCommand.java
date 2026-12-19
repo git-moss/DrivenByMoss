@@ -4,6 +4,8 @@
 
 package de.mossgrabers.framework.command.trigger.clip;
 
+import java.util.Optional;
+
 import de.mossgrabers.framework.command.core.AbstractTriggerCommand;
 import de.mossgrabers.framework.configuration.Configuration;
 import de.mossgrabers.framework.controller.IControlSurface;
@@ -12,8 +14,6 @@ import de.mossgrabers.framework.daw.data.IScene;
 import de.mossgrabers.framework.daw.data.bank.ISceneBank;
 import de.mossgrabers.framework.daw.data.empty.EmptyScene;
 import de.mossgrabers.framework.utils.ButtonEvent;
-
-import java.util.Optional;
 
 
 /**
@@ -26,8 +26,8 @@ import java.util.Optional;
  */
 public class StartSceneCommand<S extends IControlSurface<C>, C extends Configuration> extends AbstractTriggerCommand<S, C>
 {
-    protected final int index;
-    private ISceneBank  sceneBank;
+    protected final int      index;
+    private final ISceneBank sceneBank;
 
 
     /**

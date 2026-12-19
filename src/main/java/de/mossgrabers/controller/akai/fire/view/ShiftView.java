@@ -230,54 +230,12 @@ public class ShiftView extends AbstractShiftView<FireControlSurface, FireConfigu
                 this.mvHelper.delayDisplay (() -> "Note Repeat: " + (configuration.isNoteRepeatActive () ? "On" : "Off"));
                 break;
 
-            case 88:
-                this.setPeriod (0);
-                break;
-            case 89:
-                this.setPeriod (1);
-                break;
-            case 72:
-                this.setPeriod (2);
-                break;
-            case 73:
-                this.setPeriod (3);
-                break;
-            case 56:
-                this.setPeriod (4);
-                break;
-            case 57:
-                this.setPeriod (5);
-                break;
-            case 40:
-                this.setPeriod (6);
-                break;
-            case 41:
-                this.setPeriod (7);
+            case 40, 41, 56, 57, 72, 73, 88, 89:
+                this.setPeriod (getResolutionIndex (note));
                 break;
 
-            case 90:
-                this.setNoteLength (0);
-                break;
-            case 91:
-                this.setNoteLength (1);
-                break;
-            case 74:
-                this.setNoteLength (2);
-                break;
-            case 75:
-                this.setNoteLength (3);
-                break;
-            case 58:
-                this.setNoteLength (4);
-                break;
-            case 59:
-                this.setNoteLength (5);
-                break;
-            case 42:
-                this.setNoteLength (6);
-                break;
-            case 43:
-                this.setNoteLength (7);
+            case 42, 43, 58, 59, 74, 75, 90, 91:
+                this.setNoteLength (getResolutionIndex (note));
                 break;
 
             case 44, 45, 46, 47, 48, 49, 50, 51:
@@ -344,6 +302,20 @@ public class ShiftView extends AbstractShiftView<FireControlSurface, FireConfigu
                 // Not used
                 break;
         }
+    }
+
+
+    /**
+     * Get the index of the resolution for a pad of the note repeat period or length area. Both
+     * areas have 2 columns and 4 rows, the resolutions start with the top row.
+     *
+     * @param note The note of the pressed pad
+     * @return The index of the resolution in the range of [0..7]
+     */
+    private static int getResolutionIndex (final int note)
+    {
+        final int pad = note - 36;
+        return 2 * (3 - pad / 16) + pad % 2;
     }
 
 

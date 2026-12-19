@@ -4,6 +4,8 @@
 
 package de.mossgrabers.framework.command.trigger.transport;
 
+import java.util.Optional;
+
 import de.mossgrabers.framework.command.core.AbstractTriggerCommand;
 import de.mossgrabers.framework.command.trigger.clip.NewCommand;
 import de.mossgrabers.framework.configuration.Configuration;
@@ -15,8 +17,6 @@ import de.mossgrabers.framework.daw.data.ISlot;
 import de.mossgrabers.framework.daw.data.ITrack;
 import de.mossgrabers.framework.utils.ButtonEvent;
 import de.mossgrabers.framework.utils.FrameworkException;
-
-import java.util.Optional;
 
 
 /**
@@ -32,9 +32,9 @@ public class RecordCommand<S extends IControlSurface<C>, C extends Configuration
 {
     protected final ITransport     transport;
     private final NewCommand<S, C> newCmd;
-    private ButtonID               recordTrigger;
-    private ButtonID               launcherOverdubTrigger;
-    private ButtonID               newTrigger;
+    private final ButtonID         recordTrigger;
+    private final ButtonID         launcherOverdubTrigger;
+    private final ButtonID         newTrigger;
 
 
     /**

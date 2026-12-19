@@ -428,7 +428,7 @@ public class OxiOneControllerSetup extends AbstractControllerSetup<OxiOneControl
             final int index = i;
             final IHwRelativeKnob knob = this.addRelativeKnob (ContinuousID.get (ContinuousID.KNOB1, i), "Knob " + i, new KnobRowModeCommand<> (i, this.model, surface), OxiOneControlSurface.KNOB1_VELOCITY + i);
             knob.setIndexInGroup (i);
-            knob.addHasChangedObserver (Void -> this.updateSelectedParameter (index));
+            knob.addHasChangedObserver (unused -> this.updateSelectedParameter (index));
         }
     }
 

@@ -321,7 +321,7 @@ public class ExquisControlSurface extends AbstractControlSurface<ExquisConfigura
                 break;
 
             case CMD_SCALE_NUMBER:
-                final String scale = ExquisConfiguration.EXQUISE_SCALES[data[CMD_START_POS + 1]];
+                final String scale = ExquisConfiguration.EXQUISE_SCALES.get (data[CMD_START_POS + 1]);
                 this.configuration.setScale (scale);
                 this.host.showNotification ("Scale: " + scale);
                 break;

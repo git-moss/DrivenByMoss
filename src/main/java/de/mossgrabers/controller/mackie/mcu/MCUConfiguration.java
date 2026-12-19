@@ -258,7 +258,7 @@ public class MCUConfiguration extends AbstractConfiguration
     };
 
     /** The names of the assignable buttons / switches. */
-    public static final String []     ASSIGNABLE_BUTTON_NAMES               =
+    private static final String []    ASSIGNABLE_BUTTON_NAMES               =
     {
         "Footswitch 1",
         "Footswitch 2",

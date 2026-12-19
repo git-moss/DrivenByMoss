@@ -210,7 +210,7 @@ public class GamepadConfiguration extends AbstractConfiguration
         gamepadSetting.setVisible (this.gamepadManager.getNumControllers () > 0);
 
         final ISignalSetting actionSetting = globalSettings.getSignalSetting ("Update the list of connected gamepads", CATEGORY_GAMEPAD, "Refresh");
-        actionSetting.addSignalObserver (Void -> this.host.restart ());
+        actionSetting.addSignalObserver (unused -> this.host.restart ());
 
         final ControllerButton [] buttons = ControllerButton.values ();
         final String buttonCategory = CATEGORY_GAMEPAD + " - Buttons";

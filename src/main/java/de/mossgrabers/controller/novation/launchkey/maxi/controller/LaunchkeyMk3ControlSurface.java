@@ -32,17 +32,17 @@ import de.mossgrabers.framework.view.Views;
 public class LaunchkeyMk3ControlSurface extends AbstractControlSurface<LaunchkeyMk3Configuration>
 {
     /** Device family code of Launchkey 25 model. */
-    public static final int                  LAUNCHKEY_25          = 52;
+    public static final int                   LAUNCHKEY_25          = 52;
     /** Device family code of Launchkey 37 model. */
-    public static final int                  LAUNCHKEY_37          = 53;
+    public static final int                   LAUNCHKEY_37          = 53;
     /** Device family code of Launchkey 49 model. */
-    public static final int                  LAUNCHKEY_49          = 54;
+    public static final int                   LAUNCHKEY_49          = 54;
     /** Device family code of Launchkey 61 model. */
-    public static final int                  LAUNCHKEY_61          = 55;
+    public static final int                   LAUNCHKEY_61          = 55;
     /** Device family code of Launchkey 88 model. */
-    public static final int                  LAUNCHKEY_88          = 64;
+    public static final int                   LAUNCHKEY_88          = 64;
 
-    public static final Map<Integer, String> LAUNCHKEY_MODEL_NAMES = HashMap.newHashMap (5);
+    private static final Map<Integer, String> LAUNCHKEY_MODEL_NAMES = HashMap.newHashMap (5);
 
     static
     {
