@@ -8,6 +8,7 @@ import java.util.Optional;
 
 import de.mossgrabers.controller.oxi.one.OxiOneConfiguration;
 import de.mossgrabers.controller.oxi.one.controller.OxiOneControlSurface;
+import de.mossgrabers.controller.oxi.one.view.OxiOneDrumXoXView;
 import de.mossgrabers.framework.controller.ButtonID;
 import de.mossgrabers.framework.controller.display.IGraphicDisplay;
 import de.mossgrabers.framework.daw.IModel;
@@ -36,7 +37,7 @@ public class OxiOneSeqConfigMode extends AbstractParameterMode<OxiOneControlSurf
         "Rnge",
         "Page",
         "Reso",
-        ""
+        "Trns"
     };
 
     private static final String [] SHIFTED_MENU  =
@@ -98,6 +99,10 @@ public class OxiOneSeqConfigMode extends AbstractParameterMode<OxiOneControlSurf
                     final Resolution resolution = Resolution.values ()[resolutionIndex];
                     label = "Resolution: " + resolution.getName ();
                     value = (int) (resolutionIndex / (double) (Resolution.values ().length - 1) * upperBound);
+                    break;
+
+                case 3:
+                    label = "Transpose clip";
                     break;
 
                 default:
@@ -170,6 +175,13 @@ public class OxiOneSeqConfigMode extends AbstractParameterMode<OxiOneControlSurf
 
             case 2:
                 this.setResolutionIndex (clip, this.getResolutionIndex (clip) + (isInc ? 1 : -1));
+                break;
+
+            case 3:
+                if (this.surface.getViewManager ().getActive () instanceof final OxiOneDrumXoXView drumXoXView)
+                    drumXoXView.transposeClip (isInc);
+                else
+                    clip.transpose (isInc ? 1 : -1);
                 break;
 
             default:

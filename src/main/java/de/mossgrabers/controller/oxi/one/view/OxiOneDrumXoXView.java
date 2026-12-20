@@ -23,6 +23,7 @@ import de.mossgrabers.framework.daw.data.bank.IDrumPadBank;
 import de.mossgrabers.framework.featuregroup.AbstractFeatureGroup;
 import de.mossgrabers.framework.mode.Modes;
 import de.mossgrabers.framework.scale.Scales;
+import de.mossgrabers.framework.utils.ButtonEvent;
 import de.mossgrabers.framework.view.Views;
 import de.mossgrabers.framework.view.sequencer.AbstractDrumXoXView;
 
@@ -50,6 +51,7 @@ public class OxiOneDrumXoXView extends AbstractDrumXoXView<OxiOneControlSurface,
 
     private final OxiOnePadGrid   padGrid;
     private final int             numRows;
+    private int                   transposeCounter = 0;
 
 
     /**
@@ -261,6 +263,46 @@ public class OxiOneDrumXoXView extends AbstractDrumXoXView<OxiOneControlSurface,
         }
 
         super.onGridNote (note, velocity);
+    }
+
+
+    /**
+     * Transposes all notes of the clip by 1 semitone and moves the selected drum pad along with the
+     * notes. Does nothing if the new drum pad cannot be displayed.
+     *
+     * @param isUp Transpose up if true otherwise down
+     */
+    public void transposeClip (final boolean isUp)
+    {
+        final INoteClip clip = this.getClip ();
+        if (!this.isActive () || !clip.doesExist ())
+            return;
+
+        final int drumOffset = this.scales.getDrumOffset ();
+        final int note = drumOffset + this.selectedPad + (isUp ? 1 : -1);
+        if (note < Scales.DRUM_NOTE_LOWER || note >= Scales.DRUM_NOTE_UPPER + this.numColumns)
+            return;
+
+        clip.transpose (isUp ? 1 : -1);
+
+        // Scroll to the previous/next drum page if necessary
+        if (note < drumOffset || note >= drumOffset + this.numColumns)
+            this.changeOctave (ButtonEvent.DOWN, isUp, this.numColumns, true, false);
+
+        final int pad = note - this.scales.getDrumOffset ();
+        this.selectedPad = pad;
+        this.clearEditNotes ();
+
+        // Delay the selection in the DAW until the knob is not moved anymore. Otherwise, late
+        // selection updates from the DAW would reset the selected pad while turning the knob
+        this.transposeCounter++;
+        final int counter = this.transposeCounter;
+        this.surface.scheduleTask (() -> {
+            if (counter != this.transposeCounter)
+                return;
+            this.selectedPad = pad;
+            this.selectDrumPad (pad);
+        }, 100);
     }
 
 
