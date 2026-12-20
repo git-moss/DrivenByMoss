@@ -122,7 +122,7 @@ public class InstrumentDeviceHandler extends AbstractHandler
                 return toMidiValue (value > 0);
 
             case INSTRUMENT_DEVICE_SELECT_PARAMETER_PAGE_1, INSTRUMENT_DEVICE_SELECT_PARAMETER_PAGE_2, INSTRUMENT_DEVICE_SELECT_PARAMETER_PAGE_3, INSTRUMENT_DEVICE_SELECT_PARAMETER_PAGE_4, INSTRUMENT_DEVICE_SELECT_PARAMETER_PAGE_5, INSTRUMENT_DEVICE_SELECT_PARAMETER_PAGE_6, INSTRUMENT_DEVICE_SELECT_PARAMETER_PAGE_7, INSTRUMENT_DEVICE_SELECT_PARAMETER_PAGE_8:
-                return device.getParameterBank ().getItem (command.ordinal () - FlexiCommand.INSTRUMENT_DEVICE_SELECT_PARAMETER_PAGE_1.ordinal ()).isSelected () ? 127 : 0;
+                return toMidiValue (device.getParameterBank ().getPageBank ().getSelectedItemIndex () == command.ordinal () - FlexiCommand.INSTRUMENT_DEVICE_SELECT_PARAMETER_PAGE_1.ordinal ());
 
             default:
                 return -1;

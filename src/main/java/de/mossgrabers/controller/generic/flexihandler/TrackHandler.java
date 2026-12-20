@@ -480,7 +480,7 @@ public class TrackHandler extends AbstractHandler
                 break;
             // Track 1-8: Set Active
             case TRACK_1_SET_ACTIVE, TRACK_2_SET_ACTIVE, TRACK_3_SET_ACTIVE, TRACK_4_SET_ACTIVE, TRACK_5_SET_ACTIVE, TRACK_6_SET_ACTIVE, TRACK_7_SET_ACTIVE, TRACK_8_SET_ACTIVE:
-                if (isButtonPressed)
+                if (isAbsolute (knobMode))
                     trackBank.getItem (command.ordinal () - FlexiCommand.TRACK_1_SET_ACTIVE.ordinal ()).setIsActivated (value.isPositive ());
                 break;
             case TRACK_SELECTED_TOGGLE_ACTIVE:
@@ -488,7 +488,7 @@ public class TrackHandler extends AbstractHandler
                     cursorTrack.toggleIsActivated ();
                 break;
             case TRACK_SELECTED_SET_ACTIVE:
-                if (isButtonPressed)
+                if (isAbsolute (knobMode))
                     cursorTrack.setIsActivated (value.isPositive ());
                 break;
 
@@ -517,7 +517,7 @@ public class TrackHandler extends AbstractHandler
                 break;
             // Track 1-8: Set Mute
             case TRACK_1_SET_MUTE, TRACK_2_SET_MUTE, TRACK_3_SET_MUTE, TRACK_4_SET_MUTE, TRACK_5_SET_MUTE, TRACK_6_SET_MUTE, TRACK_7_SET_MUTE, TRACK_8_SET_MUTE:
-                if (isButtonPressed)
+                if (isAbsolute (knobMode))
                     trackBank.getItem (command.ordinal () - FlexiCommand.TRACK_1_SET_MUTE.ordinal ()).setMute (value.isPositive ());
                 break;
             // Track Selected: Toggle Mute
@@ -527,7 +527,7 @@ public class TrackHandler extends AbstractHandler
                 break;
             // Track Selected: Set Mute
             case TRACK_SELECTED_SET_MUTE:
-                if (isButtonPressed)
+                if (isAbsolute (knobMode))
                     cursorTrack.setMute (value.isPositive ());
                 break;
 
@@ -538,7 +538,7 @@ public class TrackHandler extends AbstractHandler
                 break;
             // Track 1-8: Set Solo
             case TRACK_1_SET_SOLO, TRACK_2_SET_SOLO, TRACK_3_SET_SOLO, TRACK_4_SET_SOLO, TRACK_5_SET_SOLO, TRACK_6_SET_SOLO, TRACK_7_SET_SOLO, TRACK_8_SET_SOLO:
-                if (isButtonPressed)
+                if (isAbsolute (knobMode))
                     trackBank.getItem (command.ordinal () - FlexiCommand.TRACK_1_SET_SOLO.ordinal ()).setSolo (value.isPositive ());
                 break;
             // Track Selected: Toggle Solo
@@ -548,7 +548,7 @@ public class TrackHandler extends AbstractHandler
                 break;
             // Track Selected: Set Solo
             case TRACK_SELECTED_SET_SOLO:
-                if (isButtonPressed)
+                if (isAbsolute (knobMode))
                     cursorTrack.setSolo (value.isPositive ());
                 break;
 
@@ -559,7 +559,7 @@ public class TrackHandler extends AbstractHandler
                 break;
             // Track 1-8: Set Arm
             case TRACK_1_SET_ARM, TRACK_2_SET_ARM, TRACK_3_SET_ARM, TRACK_4_SET_ARM, TRACK_5_SET_ARM, TRACK_6_SET_ARM, TRACK_7_SET_ARM, TRACK_8_SET_ARM:
-                if (isButtonPressed)
+                if (isAbsolute (knobMode))
                     trackBank.getItem (command.ordinal () - FlexiCommand.TRACK_1_SET_ARM.ordinal ()).setRecArm (value.isPositive ());
                 break;
             // Track Selected: Toggle Arm
@@ -569,7 +569,7 @@ public class TrackHandler extends AbstractHandler
                 break;
             // Track Selected: Set Arm
             case TRACK_SELECTED_SET_ARM:
-                if (isButtonPressed)
+                if (isAbsolute (knobMode))
                     cursorTrack.setRecArm (value.isPositive ());
                 break;
 
@@ -580,7 +580,7 @@ public class TrackHandler extends AbstractHandler
                 break;
             // Track 1-8: Set Monitor
             case TRACK_1_SET_MONITOR, TRACK_2_SET_MONITOR, TRACK_3_SET_MONITOR, TRACK_4_SET_MONITOR, TRACK_5_SET_MONITOR, TRACK_6_SET_MONITOR, TRACK_7_SET_MONITOR, TRACK_8_SET_MONITOR:
-                if (isButtonPressed)
+                if (isAbsolute (knobMode))
                     trackBank.getItem (command.ordinal () - FlexiCommand.TRACK_1_SET_MONITOR.ordinal ()).setMonitor (value.isPositive ());
                 break;
             // Track Selected: Toggle Monitor
@@ -590,7 +590,7 @@ public class TrackHandler extends AbstractHandler
                 break;
             // Track Selected: Set Monitor
             case TRACK_SELECTED_SET_MONITOR:
-                if (isButtonPressed)
+                if (isAbsolute (knobMode))
                     cursorTrack.setMonitor (value.isPositive ());
                 break;
 
@@ -601,7 +601,7 @@ public class TrackHandler extends AbstractHandler
                 break;
             // Track 1: Set Auto Monitor
             case TRACK_1_SET_AUTO_MONITOR, TRACK_2_SET_AUTO_MONITOR, TRACK_3_SET_AUTO_MONITOR, TRACK_4_SET_AUTO_MONITOR, TRACK_5_SET_AUTO_MONITOR, TRACK_6_SET_AUTO_MONITOR, TRACK_7_SET_AUTO_MONITOR, TRACK_8_SET_AUTO_MONITOR:
-                if (isButtonPressed)
+                if (isAbsolute (knobMode))
                     trackBank.getItem (command.ordinal () - FlexiCommand.TRACK_1_SET_AUTO_MONITOR.ordinal ()).setAutoMonitor (value.isPositive ());
                 break;
             // Track Selected: Toggle Auto Monitor
@@ -611,7 +611,7 @@ public class TrackHandler extends AbstractHandler
                 break;
             // Track Selected: Set Auto Monitor
             case TRACK_SELECTED_SET_AUTO_MONITOR:
-                if (isButtonPressed)
+                if (isAbsolute (knobMode))
                     cursorTrack.setAutoMonitor (value.isPositive ());
                 break;
 
@@ -622,7 +622,7 @@ public class TrackHandler extends AbstractHandler
                 break;
             // Track Selected: Set Pinned
             case TRACK_SELECTED_SET_PIN:
-                if (isButtonPressed)
+                if (isAbsolute (knobMode))
                     cursorTrack.setPinned (value.isPositive ());
                 break;
 

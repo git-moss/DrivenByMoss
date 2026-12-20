@@ -37,6 +37,7 @@ public class ShiftView extends AbstractView<BeatstepControlSurface, BeatstepConf
     };
 
     private final PlayCommand<BeatstepControlSurface, BeatstepConfiguration> playCommand;
+    private final TrackEditing                                               extensions;
 
 
     /**
@@ -49,6 +50,7 @@ public class ShiftView extends AbstractView<BeatstepControlSurface, BeatstepConf
     {
         super ("Shift", surface, model);
         this.playCommand = new PlayCommand<> (model, surface);
+        this.extensions = new TrackEditing (surface, model);
     }
 
 
@@ -153,6 +155,8 @@ public class ShiftView extends AbstractView<BeatstepControlSurface, BeatstepConf
     @Override
     public void onKnob (final int index, final int value)
     {
-        // Knobs not used in Shift view
+        // Only fine adjustment of the tempo and the play position, the other knobs are not used
+        if (index == 5 || index == 6)
+            this.extensions.onTrackKnob (index, value);
     }
 }

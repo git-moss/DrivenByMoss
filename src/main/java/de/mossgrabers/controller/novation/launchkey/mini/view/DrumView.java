@@ -63,10 +63,13 @@ public class DrumView extends AbstractDrumView<LaunchkeyMiniMk3ControlSurface, L
 
         if (this.isPlayMode)
         {
-            this.setSelectedPad (index, velocity); // 0-16
+            // Do not change the selection on release since another pad might have been pressed
+            // meanwhile
+            if (velocity > 0)
+                this.setSelectedPad (index, velocity); // 0-16
 
             // Mark selected note
-            this.keyManager.setKeyPressed (offsetY + this.getSelectedPad (), velocity);
+            this.keyManager.setKeyPressed (offsetY + index, velocity);
         }
         else if (this.isActive ())
         {

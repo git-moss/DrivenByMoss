@@ -224,7 +224,7 @@ public abstract class AbstractTrackMode extends BaseMode<ITrack>
                         if (sendBank.canScrollPageBackwards ())
                             sendBank.selectPreviousPage ();
                         else
-                            sendBank.scrollTo (sendBank.getItemCount () / 4 * 4);
+                            sendBank.scrollTo ((sendBank.getItemCount () - 1) / 4 * 4);
                     }
                     else
                     {

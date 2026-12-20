@@ -106,7 +106,7 @@ public class ProjectRemotesHandler extends AbstractHandler
                 return toMidiValue (value > 0);
 
             case PROJECT_SELECT_PARAMETER_PAGE_1, PROJECT_SELECT_PARAMETER_PAGE_2, PROJECT_SELECT_PARAMETER_PAGE_3, PROJECT_SELECT_PARAMETER_PAGE_4, PROJECT_SELECT_PARAMETER_PAGE_5, PROJECT_SELECT_PARAMETER_PAGE_6, PROJECT_SELECT_PARAMETER_PAGE_7, PROJECT_SELECT_PARAMETER_PAGE_8:
-                return projectParameterBank.getItem (command.ordinal () - FlexiCommand.PROJECT_SELECT_PARAMETER_PAGE_1.ordinal ()).isSelected () ? 127 : 0;
+                return toMidiValue (projectParameterBank.getPageBank ().getSelectedItemIndex () == command.ordinal () - FlexiCommand.PROJECT_SELECT_PARAMETER_PAGE_1.ordinal ());
 
             default:
                 return -1;

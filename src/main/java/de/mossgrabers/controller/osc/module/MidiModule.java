@@ -233,7 +233,7 @@ public class MidiModule extends AbstractModule
                 final int numValue = toInteger (value);
                 if (path.isEmpty ())
                 {
-                    input.sendRawMidiEvent (MidiConstants.CMD_CHANNEL_AFTERTOUCH + midiChannel, 0, numValue);
+                    input.sendRawMidiEvent (MidiConstants.CMD_CHANNEL_AFTERTOUCH + midiChannel, numValue, 0);
                     return;
                 }
                 final int note = Integer.parseInt (path.removeFirst ());

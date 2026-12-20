@@ -121,10 +121,12 @@ public class CursorDeviceImpl extends SpecificDeviceImpl implements ICursorDevic
     @Override
     public void selectPrevious ()
     {
-        final boolean moveBank = this.getIndex () == 0;
+        final int position = this.getPosition ();
+        final boolean moveBank = position > 0 && this.getIndex () == 0;
         this.cursorDevice.selectPrevious ();
+        // Only scroll the bank, selecting the previous page would select its first device
         if (moveBank)
-            this.deviceBank.selectPreviousPage ();
+            this.deviceBank.scrollTo (position - this.deviceBank.getPageSize ());
     }
 
 

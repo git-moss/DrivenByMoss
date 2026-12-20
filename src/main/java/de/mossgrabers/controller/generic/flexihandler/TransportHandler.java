@@ -16,6 +16,7 @@ import de.mossgrabers.framework.controller.valuechanger.IValueChanger;
 import de.mossgrabers.framework.daw.IModel;
 import de.mossgrabers.framework.daw.ITransport;
 import de.mossgrabers.framework.daw.constants.AutomationMode;
+import de.mossgrabers.framework.daw.constants.TransportConstants;
 import de.mossgrabers.framework.parameter.IParameter;
 import de.mossgrabers.framework.utils.ButtonEvent;
 
@@ -289,8 +290,9 @@ public class TransportHandler extends AbstractHandler
         final ITransport transport = this.model.getTransport ();
         if (isAbsolute (knobMode))
         {
-            final int val = value.getValue ();
-            transport.setTempo (transport.scaleTempo (val, value.isHighRes () ? 16384 : 128));
+            // Scale the knob value to the range of MIN_TEMPO to MAX_TEMPO
+            final double normalizedValue = value.getValue () / (value.isHighRes () ? 16383.0 : 127.0);
+            transport.setTempo (TransportConstants.MIN_TEMPO + normalizedValue * (TransportConstants.MAX_TEMPO - TransportConstants.MIN_TEMPO));
         }
         else
             transport.changeTempo (this.isIncrease (knobMode, value), this.surface.isKnobSensitivitySlow ());

@@ -156,8 +156,8 @@ public class OxiOneDrum8View extends AbstractDrum8View<OxiOneControlSurface, Oxi
             if (velocity == 0)
             {
                 final INoteClip clip = this.getClip ();
-                final int lengthOfOnePage = this.getLengthOfOnePage (this.sequencerSteps);
-                final int offset = clip.getEditPage () * lengthOfOnePage;
+                final double lengthOfOnePage = this.getLengthOfOnePage (this.sequencerSteps);
+                final double offset = clip.getEditPage () * lengthOfOnePage;
                 final int index = note - this.surface.getPadGrid ().getStartNote ();
                 final int x = index % this.numColumns;
                 final double lengthOfOnePad = Resolution.getValueAt (this.getResolutionIndex ());

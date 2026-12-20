@@ -106,7 +106,7 @@ public class TrackRemotesHandler extends AbstractHandler
                 return toMidiValue (value > 0);
 
             case TRACK_SELECT_PARAMETER_PAGE_1, TRACK_SELECT_PARAMETER_PAGE_2, TRACK_SELECT_PARAMETER_PAGE_3, TRACK_SELECT_PARAMETER_PAGE_4, TRACK_SELECT_PARAMETER_PAGE_5, TRACK_SELECT_PARAMETER_PAGE_6, TRACK_SELECT_PARAMETER_PAGE_7, TRACK_SELECT_PARAMETER_PAGE_8:
-                return trackParameterBank.getItem (command.ordinal () - FlexiCommand.TRACK_SELECT_PARAMETER_PAGE_1.ordinal ()).isSelected () ? 127 : 0;
+                return toMidiValue (trackParameterBank.getPageBank ().getSelectedItemIndex () == command.ordinal () - FlexiCommand.TRACK_SELECT_PARAMETER_PAGE_1.ordinal ());
 
             default:
                 return -1;

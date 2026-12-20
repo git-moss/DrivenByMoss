@@ -337,7 +337,7 @@ public class LayerHandler extends AbstractHandler
                 break;
             // Layer 1-8: Set Active
             case LAYER_1_SET_ACTIVE, LAYER_2_SET_ACTIVE, LAYER_3_SET_ACTIVE, LAYER_4_SET_ACTIVE, LAYER_5_SET_ACTIVE, LAYER_6_SET_ACTIVE, LAYER_7_SET_ACTIVE, LAYER_8_SET_ACTIVE:
-                if (isButtonPressed)
+                if (isAbsolute (knobMode))
                     layerBank.getItem (command.ordinal () - FlexiCommand.LAYER_1_SET_ACTIVE.ordinal ()).setIsActivated (value.isPositive ());
                 break;
             case LAYER_SELECTED_TOGGLE_ACTIVE:
@@ -345,7 +345,7 @@ public class LayerHandler extends AbstractHandler
                     selectedLayer.get ().toggleIsActivated ();
                 break;
             case LAYER_SELECTED_SET_ACTIVE:
-                if (isButtonPressed && selectedLayer.isPresent ())
+                if (isAbsolute (knobMode) && selectedLayer.isPresent ())
                     selectedLayer.get ().setIsActivated (value.isPositive ());
                 break;
 
@@ -374,7 +374,7 @@ public class LayerHandler extends AbstractHandler
                 break;
             // Layer 1-8: Set Mute
             case LAYER_1_SET_MUTE, LAYER_2_SET_MUTE, LAYER_3_SET_MUTE, LAYER_4_SET_MUTE, LAYER_5_SET_MUTE, LAYER_6_SET_MUTE, LAYER_7_SET_MUTE, LAYER_8_SET_MUTE:
-                if (isButtonPressed)
+                if (isAbsolute (knobMode))
                     layerBank.getItem (command.ordinal () - FlexiCommand.LAYER_1_SET_MUTE.ordinal ()).setMute (value.isPositive ());
                 break;
             // Layer Selected: Toggle Mute
@@ -384,7 +384,7 @@ public class LayerHandler extends AbstractHandler
                 break;
             // Layer Selected: Set Mute
             case LAYER_SELECTED_SET_MUTE:
-                if (isButtonPressed && selectedLayer.isPresent ())
+                if (isAbsolute (knobMode) && selectedLayer.isPresent ())
                     selectedLayer.get ().setMute (value.isPositive ());
                 break;
 
@@ -395,7 +395,7 @@ public class LayerHandler extends AbstractHandler
                 break;
             // Layer 1-8: Set Solo
             case LAYER_1_SET_SOLO, LAYER_2_SET_SOLO, LAYER_3_SET_SOLO, LAYER_4_SET_SOLO, LAYER_5_SET_SOLO, LAYER_6_SET_SOLO, LAYER_7_SET_SOLO, LAYER_8_SET_SOLO:
-                if (isButtonPressed)
+                if (isAbsolute (knobMode))
                     layerBank.getItem (command.ordinal () - FlexiCommand.LAYER_1_SET_SOLO.ordinal ()).setSolo (value.isPositive ());
                 break;
             // Layer Selected: Toggle Solo
@@ -405,7 +405,7 @@ public class LayerHandler extends AbstractHandler
                 break;
             // Layer Selected: Set Solo
             case LAYER_SELECTED_SET_SOLO:
-                if (isButtonPressed && selectedLayer.isPresent ())
+                if (isAbsolute (knobMode) && selectedLayer.isPresent ())
                     selectedLayer.get ().setSolo (value.isPositive ());
                 break;
 

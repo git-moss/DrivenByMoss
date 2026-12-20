@@ -246,17 +246,18 @@ public abstract class AbstractDrumView<S extends IControlSurface<C>, C extends C
      */
     protected void handleNoteArea (final int x, final int y, final int offsetY, final int velocity)
     {
-        this.setSelectedPad (this.playColumns * y + x, velocity);
+        final int playedPad = this.playColumns * y + x;
+
+        // Do not change the selection on release since another pad might have been pressed meanwhile
+        if (velocity > 0)
+            this.setSelectedPad (playedPad, velocity);
 
         // Mark selected note
-        this.keyManager.setKeyPressed (offsetY + this.selectedPad, velocity);
-        this.playNote (offsetY + this.selectedPad, velocity);
+        this.keyManager.setKeyPressed (offsetY + playedPad, velocity);
+        this.playNote (offsetY + playedPad, velocity);
 
-        final int playedPad = velocity == 0 ? -1 : this.selectedPad;
-        if (playedPad < 0)
-            return;
-
-        this.handleNoteAreaButtonCombinations (playedPad);
+        if (velocity > 0)
+            this.handleNoteAreaButtonCombinations (playedPad);
     }
 
 
@@ -866,10 +867,10 @@ public abstract class AbstractDrumView<S extends IControlSurface<C>, C extends C
         }
 
         final int step = clip.getCurrentStep ();
-        final int lengthOfOnePad = this.getLengthOfOnePage (this.sequencerSteps);
+        final double lengthOfOnePad = this.getLengthOfOnePage (this.sequencerSteps);
         final double loopStart = clip.getLoopStart ();
-        final int loopStartPad = (int) Math.ceil (loopStart / lengthOfOnePad);
-        final int loopEndPad = (int) Math.ceil ((loopStart + clip.getLoopLength ()) / lengthOfOnePad);
+        final int loopStartPad = getPageAtPosition (loopStart, lengthOfOnePad);
+        final int loopEndPad = getPageAtPosition (loopStart + clip.getLoopLength (), lengthOfOnePad);
         final int currentPage = step < 0 ? -1 : step / this.sequencerSteps;
         final int numOfPages = this.getNumberOfAvailablePages ();
         final IPadGrid padGrid = this.surface.getPadGrid ();

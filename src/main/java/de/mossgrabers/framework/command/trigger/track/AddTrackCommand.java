@@ -89,8 +89,12 @@ public class AddTrackCommand<S extends IControlSurface<C>, C extends Configurati
                 this.surface.errorln ("Warning: No track created.");
                 return;
             }
-            bank.scrollTo (pos);
-            bank.getItem (pos % bank.getPageSize ()).select ();
+
+            // Use the method with 2 parameters since the other one expects the position among all
+            // tracks in case of the effect track bank
+            final int pageSize = bank.getPageSize ();
+            bank.scrollTo (pos / pageSize * pageSize, true);
+            this.surface.scheduleTask (() -> bank.getItem (pos % pageSize).select (), 75);
         }, 200);
     }
 }

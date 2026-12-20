@@ -450,13 +450,31 @@ public class CursorClipImpl implements INoteClip
         this.setStep (destinationPosition, (int) (noteStepCopy.getVelocity () * 127), noteStepCopy.getDuration ());
         this.host.scheduleTask (() -> {
 
+            this.updateStepMuteState (destinationPosition, noteStepCopy.isMuted ());
             this.updateStepVelocity (destinationPosition, noteStepCopy.getVelocity ());
+            this.updateStepVelocitySpread (destinationPosition, noteStepCopy.getVelocitySpread ());
             this.updateStepGain (destinationPosition, noteStepCopy.getGain ());
             this.updateStepPan (destinationPosition, noteStepCopy.getPan ());
             this.updateStepPressure (destinationPosition, noteStepCopy.getPressure ());
             this.updateStepReleaseVelocity (destinationPosition, noteStepCopy.getReleaseVelocity ());
             this.updateStepTimbre (destinationPosition, noteStepCopy.getTimbre ());
             this.updateStepTranspose (destinationPosition, noteStepCopy.getTranspose ());
+
+            this.updateStepIsChanceEnabled (destinationPosition, noteStepCopy.isChanceEnabled ());
+            this.updateStepChance (destinationPosition, noteStepCopy.getChance ());
+
+            this.updateStepIsOccurrenceEnabled (destinationPosition, noteStepCopy.isOccurrenceEnabled ());
+            this.setStepOccurrence (destinationPosition, noteStepCopy.getOccurrence ());
+
+            this.updateStepIsRecurrenceEnabled (destinationPosition, noteStepCopy.isRecurrenceEnabled ());
+            this.updateStepRecurrenceLength (destinationPosition, noteStepCopy.getRecurrenceLength ());
+            this.updateStepRecurrenceMask (destinationPosition, noteStepCopy.getRecurrenceMask ());
+
+            this.updateStepIsRepeatEnabled (destinationPosition, noteStepCopy.isRepeatEnabled ());
+            this.updateStepRepeatCount (destinationPosition, noteStepCopy.getRepeatCount ());
+            this.updateStepRepeatCurve (destinationPosition, noteStepCopy.getRepeatCurve ());
+            this.updateStepRepeatVelocityCurve (destinationPosition, noteStepCopy.getRepeatVelocityCurve ());
+            this.updateStepRepeatVelocityEnd (destinationPosition, noteStepCopy.getRepeatVelocityEnd ());
 
         }, 100);
     }

@@ -463,7 +463,8 @@ public class StringUtils
 
 
     /**
-     * Format the given time as minutes.seconds / minutes.seconds.millis. Padded to 3 / 2 digits.
+     * Format the given time as hours.minutes.seconds / hours.minutes.seconds.millis. Padded to 2 / 3
+     * digits.
      *
      * @param tempo The tempo
      * @param beats The beats to format as time
@@ -504,7 +505,7 @@ public class StringUtils
         final int hours = (int) Math.floor (t);
 
         if (!includeFrames)
-            return String.format (shortFormat, Integer.valueOf (minutes), Integer.valueOf (seconds));
+            return String.format (shortFormat, Integer.valueOf (hours), Integer.valueOf (minutes), Integer.valueOf (seconds));
 
         final int millis = (int) ((time - ((hours * 60 + minutes) * 60 + seconds)) * 1000);
         return String.format (longFormat, Integer.valueOf (hours), Integer.valueOf (minutes), Integer.valueOf (seconds), Integer.valueOf (millis));

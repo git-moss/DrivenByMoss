@@ -79,8 +79,6 @@ public class BeatstepControlSurface extends AbstractControlSurface<BeatstepConfi
     static final String     SYSEX_HEADER        = "F0 00 20 6B 7F 42 02 00 10 ";
     static final String     SYSEX_END           = "F7";
 
-    private boolean         isShift;
-
 
     /**
      * Constructor.
@@ -109,13 +107,5 @@ public class BeatstepControlSurface extends AbstractControlSurface<BeatstepConfi
             final LightInfo lightInfo = this.padGrid.getLightInfo (note);
             ((BeatstepPadGrid) this.padGrid).lightPad (note, lightInfo.getColor ());
         }
-    }
-
-
-    /** {@inheritDoc} */
-    @Override
-    public boolean isShiftPressed ()
-    {
-        return this.isShift;
     }
 }

@@ -262,11 +262,25 @@ public abstract class AbstractSequencerView<S extends IControlSurface<C>, C exte
      * with the current grid resolution.
      *
      * @param numOfSteps The number of displayed steps
-     * @return The floor of the length
+     * @return The length in quarter notes, not necessarily a whole number (e.g. for triplets)
      */
-    protected int getLengthOfOnePage (final int numOfSteps)
+    protected double getLengthOfOnePage (final int numOfSteps)
     {
-        return (int) Math.floor (numOfSteps * Resolution.getValueAt (this.getResolutionIndex ()));
+        return numOfSteps * Resolution.getValueAt (this.getResolutionIndex ());
+    }
+
+
+    /**
+     * Calculates the index of the first sequencer page which starts at or after the given position.
+     *
+     * @param position The position in quarter notes
+     * @param lengthOfOnePage The length of one page in quarter notes
+     * @return The index of the page
+     */
+    protected static int getPageAtPosition (final double position, final double lengthOfOnePage)
+    {
+        // Prevent that rounding errors of triplet resolutions move the position to the next page
+        return (int) Math.ceil (position / lengthOfOnePage - 0.001);
     }
 
 

@@ -23,6 +23,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.Map;
+import java.util.NoSuchElementException;
 
 
 /**
@@ -86,8 +87,10 @@ public class OSCParser extends AbstractOpenSoundControlParser
             else
                 module.execute (command, oscParts, values == null || values.length == 0 ? null : values[0]);
         }
-        catch (final IllegalParameterException ex)
+        catch (final IllegalParameterException | IllegalArgumentException | IndexOutOfBoundsException | NoSuchElementException ex)
         {
+            // Includes malformed numbers, unknown option names, too large indices and missing path
+            // elements
             this.host.println ("Illegal parameter: " + message.getAddress () + " " + ex.getMessage ());
         }
         catch (final UnknownCommandException ex)
@@ -113,7 +116,7 @@ public class OSCParser extends AbstractOpenSoundControlParser
         Collections.addAll (oscParts, message.getAddress ().split ("/"));
 
         // Remove first empty element
-        oscParts.removeFirst ();
+        oscParts.pollFirst ();
         return oscParts;
     }
 

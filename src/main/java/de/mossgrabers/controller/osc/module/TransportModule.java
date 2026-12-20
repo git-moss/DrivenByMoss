@@ -219,7 +219,7 @@ public class TransportModule extends AbstractModule
                             {
                                 try
                                 {
-                                    this.transport.setTimeSignature (Integer.parseInt (split[0]), Integer.parseInt (split[1]));
+                                    this.transport.setTimeSignature (Integer.parseInt (split[0].trim ()), Integer.parseInt (split[1].trim ()));
                                     return;
                                 }
                                 catch (final NumberFormatException ex)
@@ -292,14 +292,14 @@ public class TransportModule extends AbstractModule
                 switch (launcherCommand)
                 {
                     case "postRecordingAction":
-                        this.transport.setClipLauncherPostRecordingAction (PostRecordingAction.lookup (value.toString ()));
+                        this.transport.setClipLauncherPostRecordingAction (PostRecordingAction.lookup (toString (value)));
                         break;
                     case "postRecordingTimeOffset":
                         final double beats = Math.clamp (toNumber (value), 0, 4000);
                         this.transport.setClipLauncherPostRecordingTimeOffset (beats);
                         break;
                     case "defaultQuantization":
-                        this.transport.setDefaultLaunchQuantization (LaunchQuantization.lookup (value.toString ()));
+                        this.transport.setDefaultLaunchQuantization (LaunchQuantization.lookup (toString (value)));
                         break;
                     default:
                         throw new UnknownCommandException (launcherCommand);

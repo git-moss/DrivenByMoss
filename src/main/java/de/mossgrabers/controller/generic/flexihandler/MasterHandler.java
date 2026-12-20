@@ -123,7 +123,7 @@ public class MasterHandler extends AbstractHandler
 
             // Master: Set Mute
             case MASTER_SET_MUTE:
-                if (isButtonPressed)
+                if (isAbsolute (knobMode))
                     this.model.getMasterTrack ().setMute (value.isPositive ());
                 break;
 
@@ -135,7 +135,7 @@ public class MasterHandler extends AbstractHandler
 
             // Master: Set Solo
             case MASTER_SET_SOLO:
-                if (isButtonPressed)
+                if (isAbsolute (knobMode))
                     this.model.getMasterTrack ().setSolo (value.isPositive ());
                 break;
             // Master: Toggle Arm
@@ -146,7 +146,7 @@ public class MasterHandler extends AbstractHandler
 
             // Master: Set Arm
             case MASTER_SET_ARM:
-                if (isButtonPressed)
+                if (isAbsolute (knobMode))
                     this.model.getMasterTrack ().setRecArm (value.isPositive ());
                 break;
 

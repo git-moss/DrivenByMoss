@@ -372,8 +372,7 @@ public abstract class AbstractDrum64View<S extends IControlSurface<C>, C extends
 
     private String getDrumRangeText ()
     {
-        final int s = this.drumStartKey + this.drumOctave * this.numPadGrid;
-        return Scales.formatDrumNote (s) + " to " + Scales.formatDrumNote (s + this.numPadGrid - 1);
+        return Scales.formatDrumNote (this.offsetY) + " to " + Scales.formatDrumNote (this.offsetY + this.numPadGrid - 1);
     }
 
 

@@ -91,8 +91,8 @@ public class OxiOneSequencerView extends AbstractNoteSequencerView<OxiOneControl
             if (velocity == 0)
             {
                 final INoteClip clip = this.getClip ();
-                final int lengthOfOnePage = this.getLengthOfOnePage (this.numDisplayCols);
-                final int offset = clip.getEditPage () * lengthOfOnePage;
+                final double lengthOfOnePage = this.getLengthOfOnePage (this.numDisplayCols);
+                final double offset = clip.getEditPage () * lengthOfOnePage;
                 final int index = note - this.surface.getPadGrid ().getStartNote ();
                 final int x = index % this.numDisplayCols;
                 final double lengthOfOnePad = Resolution.getValueAt (this.getResolutionIndex ());

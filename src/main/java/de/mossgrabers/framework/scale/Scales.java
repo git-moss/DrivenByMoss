@@ -1119,7 +1119,7 @@ public class Scales
      */
     public static String formatNoteAndOctave (final int note, final int octaveOffset)
     {
-        return Scales.NOTE_NAMES.get (Math.abs (note % 12)) + Integer.toString (note / 12 + octaveOffset + 1);
+        return Scales.NOTE_NAMES.get (Math.floorMod (note, 12)) + Integer.toString (Math.floorDiv (note, 12) + octaveOffset + 1);
     }
 
 

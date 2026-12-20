@@ -244,8 +244,8 @@ public class OxiOneDrumXoXView extends AbstractDrumXoXView<OxiOneControlSurface,
             if (velocity == 0)
             {
                 final INoteClip clip = this.getClip ();
-                final int lengthOfOnePage = this.getLengthOfOnePage (this.sequencerSteps);
-                final int offset = clip.getEditPage () * lengthOfOnePage;
+                final double lengthOfOnePage = this.getLengthOfOnePage (this.sequencerSteps);
+                final double offset = clip.getEditPage () * lengthOfOnePage;
                 final int index = note - this.padGrid.getStartNote ();
                 final int y = this.padGrid.getRows () - index / this.numColumns - 3;
                 final int x = y * this.numColumns + index % this.numColumns;

@@ -132,7 +132,7 @@ public class DeviceHandler extends AbstractHandler
                 return toMidiValue (value > 0);
 
             case DEVICE_SELECT_PARAMETER_PAGE_1, DEVICE_SELECT_PARAMETER_PAGE_2, DEVICE_SELECT_PARAMETER_PAGE_3, DEVICE_SELECT_PARAMETER_PAGE_4, DEVICE_SELECT_PARAMETER_PAGE_5, DEVICE_SELECT_PARAMETER_PAGE_6, DEVICE_SELECT_PARAMETER_PAGE_7, DEVICE_SELECT_PARAMETER_PAGE_8:
-                return cursorDevice.getParameterBank ().getItem (command.ordinal () - FlexiCommand.DEVICE_SELECT_PARAMETER_PAGE_1.ordinal ()).isSelected () ? 127 : 0;
+                return toMidiValue (cursorDevice.getParameterBank ().getPageBank ().getSelectedItemIndex () == command.ordinal () - FlexiCommand.DEVICE_SELECT_PARAMETER_PAGE_1.ordinal ());
 
             case DEVICE_LAST_PARAM:
                 final Optional<IFocusedParameter> focusedParameter = this.model.getFocusedParameter ();

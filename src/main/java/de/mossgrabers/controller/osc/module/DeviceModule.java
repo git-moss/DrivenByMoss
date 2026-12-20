@@ -559,9 +559,9 @@ public class DeviceModule extends AbstractModule
     private void parseDeviceLayerValue (final ILayerBank layerBank, final int layerIndex, final LinkedList<String> path, final Object value) throws UnknownCommandException, IllegalParameterException, MissingCommandException
     {
         final String command = getSubCommand (path);
-        if (layerIndex >= layerBank.getPageSize ())
+        if (layerIndex < 0 || layerIndex >= layerBank.getPageSize ())
         {
-            this.host.println ("Layer or drumpad index larger than page size: " + layerIndex);
+            this.host.println (layerIndex < 0 ? "No layer or drumpad selected or index too small." : "Layer or drumpad index larger than page size: " + layerIndex);
             return;
         }
 

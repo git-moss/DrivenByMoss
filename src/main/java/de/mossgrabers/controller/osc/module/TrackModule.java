@@ -381,7 +381,7 @@ public class TrackModule extends AbstractModule
                 break;
 
             case "recordQuantization":
-                track.setRecordQuantizationGrid (RecordQuantization.lookup (value.toString ()));
+                track.setRecordQuantizationGrid (RecordQuantization.lookup (toString (value)));
                 break;
 
             case TAG_SELECT, TAG_SELECTED:

@@ -291,10 +291,10 @@ public abstract class AbstractNoteSequencerView<S extends IControlSurface<C>, C 
             return;
 
         // Clip Pages on the top
-        final int lengthOfOnePad = this.getLengthOfOnePage (this.numDisplayCols);
+        final double lengthOfOnePad = this.getLengthOfOnePage (this.numDisplayCols);
         final double loopStart = clip.getLoopStart ();
-        final int loopStartPad = (int) Math.ceil (loopStart / lengthOfOnePad);
-        final int loopEndPad = (int) Math.ceil ((loopStart + clip.getLoopLength ()) / lengthOfOnePad);
+        final int loopStartPad = getPageAtPosition (loopStart, lengthOfOnePad);
+        final int loopEndPad = getPageAtPosition (loopStart + clip.getLoopLength (), lengthOfOnePad);
         final int currentPage = step < 0 ? -1 : step / this.numDisplayCols;
         for (int pad = 0; pad < this.numDisplayCols; pad++)
             gridPad.lightEx (pad, 0, this.getPageColor (loopStartPad, loopEndPad, currentPage, clip.getEditPage (), pad));
@@ -353,7 +353,7 @@ public abstract class AbstractNoteSequencerView<S extends IControlSurface<C>, C 
     @Override
     public void resetOctave ()
     {
-        this.updateOctave (this.offsetY);
+        this.updateOctave (this.startKey);
     }
 
 

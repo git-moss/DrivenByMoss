@@ -50,8 +50,8 @@ public class OxiOnePolySequencerView extends AbstractPolySequencerView<OxiOneCon
             if (velocity == 0)
             {
                 final INoteClip clip = this.getClip ();
-                final int lengthOfOnePage = this.getLengthOfOnePage (this.numColumns * this.numSequencerRows);
-                final int offset = clip.getEditPage () * lengthOfOnePage;
+                final double lengthOfOnePage = this.getLengthOfOnePage (this.numColumns * this.numSequencerRows);
+                final double offset = clip.getEditPage () * lengthOfOnePage;
                 final int index = note - this.surface.getPadGrid ().getStartNote ();
                 final int x = index % this.numColumns;
                 final int y = index / this.numColumns;
