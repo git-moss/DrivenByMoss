@@ -400,7 +400,7 @@ public abstract class AbstractNoteSequencerView<S extends IControlSurface<C>, C 
 
     protected void updateScale ()
     {
-        this.delayedUpdateNoteMapping (this.model.canSelectedTrackHoldNotes () ? this.scales.getSequencerMatrix (this.numSequencerRows + 1, this.offsetY) : EMPTY_TABLE);
+        this.delayedUpdateNoteMapping (this.scales.getSequencerMatrix (this.numSequencerRows + 1, this.offsetY));
     }
 
 
