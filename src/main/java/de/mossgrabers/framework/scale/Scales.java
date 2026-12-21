@@ -777,11 +777,11 @@ public class Scales
         int result = midiNote;
         int diff = Integer.MAX_VALUE;
         // The closest note might be in the octave below or above
-        for (int octave = -12; octave <= 12; octave += 12)
+        for (int octaveOffset = -12; octaveOffset <= 12; octaveOffset += 12)
         {
             for (final int interval: this.selectedScale.getIntervals ())
             {
-                final int note = midiNote - noteInOctave + octave + interval;
+                final int note = midiNote - noteInOctave + octaveOffset + interval;
                 final int newDiff = Math.abs (note - midiNote);
                 if (note >= 0 && note <= 127 && newDiff < diff)
                 {
